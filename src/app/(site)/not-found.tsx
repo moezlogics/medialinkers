@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
-import PixelShapes from "@/components/shapes/PixelShapes";
+import Scene3D from "@/components/three/Scene3D";
 
 export default function NotFound() {
   return (
     <section className="relative isolate overflow-hidden">
-      <PixelShapes variant="corner" />
+      <Scene3D variant="corner" />
       <div className="container-x relative flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
         <p className="h-display text-[9rem] leading-none text-stroke sm:text-[14rem]">404</p>
         <h1 className="mt-2 font-display text-3xl font-bold sm:text-5xl">This page took a wrong turn</h1>

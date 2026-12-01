@@ -3,13 +3,13 @@ import { ArrowDownRight, ArrowUpRight, Star } from "lucide-react";
 import Highlight from "@/components/site/Highlight";
 import { CountUp } from "@/components/site/motion";
 import RotatingWord from "@/components/site/RotatingWord";
-import PixelShapes from "@/components/shapes/PixelShapes";
+import Scene3D from "@/components/three/Scene3D";
 import { Icon } from "@/lib/icons";
 import type { SectionProps } from "./types";
 
 /**
- * Home hero. Rendered on the server; only the rotating word and the counters run in
- * the browser (the shapes are plain SVG + CSS), so the first paint is fast on any phone.
+ * Home hero. Rendered on the server; only the rotating word, the counters and the
+ * 3D shapes run in the browser, so the first paint is fast on any phone.
  */
 export default function Hero({ data, ctx }: SectionProps) {
   const icons = ctx.services
@@ -23,8 +23,8 @@ export default function Hero({ data, ctx }: SectionProps) {
 
   return (
     <section className="relative isolate overflow-hidden pb-10 pt-6 md:pb-16 md:pt-10">
-      {/* Pixel-wallpaper style shapes framing the heading */}
-      <PixelShapes variant="hero" />
+      {/* Silver 3D shapes (Pixel-wallpaper geometry) that float and morph */}
+      <Scene3D variant="hero" />
 
       <div className="container-x relative">
         {/* Round service icons — "linked" together */}

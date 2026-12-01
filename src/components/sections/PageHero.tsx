@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Highlight from "@/components/site/Highlight";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
-import PixelShapes from "@/components/shapes/PixelShapes";
-import { themeForPage, type ShapeTheme } from "@/components/shapes/themes";
+import Scene3D, { type SceneTheme } from "@/components/three/Scene3D";
+import { themeForPage } from "@/components/three/layouts";
 import { cn } from "@/lib/utils";
 import type { SectionProps } from "./types";
 
@@ -12,11 +12,11 @@ export default function PageHero({ data, ctx }: SectionProps) {
   const H = ctx.headingAs;
   const dark = data.variant === "dark";
   const accent = data.variant === "accent";
-  const theme = (data.shapes && data.shapes !== "auto" ? data.shapes : themeForPage(ctx.page?.slug)) as ShapeTheme;
+  const theme = (data.shapes && data.shapes !== "auto" ? data.shapes : themeForPage(ctx.page?.slug)) as SceneTheme;
   const crumbs = [{ name: "Home", path: "/" }, { name: ctx.page?.title || "", path: ctx.path }];
   return (
     <section className={cn("relative isolate overflow-hidden", dark && "bg-ink text-white", accent && "bg-accent text-white")}>
-      {!data.image && data.shapes !== "none" && <PixelShapes variant={dark || accent ? "dark" : "page"} theme={accent ? "accentCard" : theme} />}
+      {!data.image && data.shapes !== "none" && <Scene3D variant={dark || accent ? "dark" : "page"} theme={theme} />}
       <div className={cn("container-x relative grid items-center gap-8 py-10 md:py-14", data.image && "lg:grid-cols-[1.3fr_1fr]")}>
         <div className="anim-rise">
           {data.showBreadcrumb !== false && <Breadcrumbs items={crumbs} dark={dark || accent} />}

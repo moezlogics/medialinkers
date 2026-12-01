@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ArrowUpRight, Check, CornerLeftUp } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs";
 import PixelShapes from "@/components/shapes/PixelShapes";
+import Scene3D, { type SceneTheme } from "@/components/three/Scene3D";
 import { themeForService } from "@/components/shapes/themes";
 import Highlight from "./Highlight";
 import JsonLd from "./JsonLd";
@@ -122,7 +123,7 @@ export default async function ServiceView({ service: s, parent = null, services,
           </div>
 
           <div className="relative mx-auto aspect-square w-full max-w-[420px]">
-            <div className="absolute -inset-[8%] isolate"><PixelShapes variant="orbit" theme={theme} /></div>
+            <div className="absolute -inset-[8%]"><Scene3D variant="orbit" theme={theme as SceneTheme} /></div>
             <div className="absolute inset-[33%] grid place-items-center rounded-full bg-ink text-white shadow-[0_30px_80px_-20px_var(--accent)]">
               <Icon name={s.icon} className="size-1/2" />
             </div>

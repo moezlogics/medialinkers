@@ -11,7 +11,7 @@ import TrendChart from "@/components/case-studies/TrendChart";
 import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
 import { BrowserFrame, PhoneFrame, domainOf } from "@/components/case-studies/Frames";
 import Cta from "@/components/sections/Cta";
-import PixelShapes from "@/components/shapes/PixelShapes";
+import Scene3D from "@/components/three/Scene3D";
 import { getProject, getProjects, getServices, getSettings } from "@/lib/data";
 import { accentFor, clientName, projectServices, projectTags, serviceLinks } from "@/lib/case-studies";
 import { Icon } from "@/lib/icons";
@@ -75,7 +75,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
-        <PixelShapes variant="corner" theme="work" />
+        <Scene3D variant="corner" theme="work" />
         <div className="container-x relative grid gap-8 py-10 md:py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12">
           <div className="anim-rise">
             <Breadcrumbs items={crumbs} />

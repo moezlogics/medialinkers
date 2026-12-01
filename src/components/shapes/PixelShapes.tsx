@@ -152,7 +152,13 @@ export default function PixelShapes({
                 ) : it.kind === "outline" ? (
                   <use href={`#px-${shape}`} fill="none" stroke={dark ? "#d9dce1" : "#9ea3ac"} strokeOpacity={dark ? 0.5 : 0.7} strokeWidth={strokeW} />
                 ) : (
-                  <use href={`#px-${shape}`} fill={`url(#pxg-${color})`} />
+                  <>
+                    {/* Pearl body, soft shading towards the bottom edge and a glossy highlight: reads as a 3D pillow shape */}
+                    <use href={`#px-${shape}`} fill={`url(#pxg-${color})`} />
+                    <use href={`#px-${shape}`} fill="url(#pxg-shade)" />
+                    <use href={`#px-${shape}`} fill="url(#pxg-shine)" />
+                    <use href={`#px-${shape}`} fill="none" stroke="url(#pxg-rim)" strokeWidth={2.2} />
+                  </>
                 )}
               </svg>
             </div>
@@ -178,6 +184,20 @@ export function PixelDefs() {
         {(Object.keys(SHAPES) as ShapeName[]).map((s) => (
           <path key={s} id={`px-${s}`} d={SHAPES[s]} fillRule={s === "ring" ? "evenodd" : undefined} />
         ))}
+        <radialGradient id="pxg-shine" cx="0.32" cy="0.26" r="0.55">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
+          <stop offset="0.35" stopColor="#fff" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="pxg-shade" x1="0.3" y1="0.2" x2="0.75" y2="1">
+          <stop offset="0.45" stopColor="#3b3f47" stopOpacity="0" />
+          <stop offset="1" stopColor="#3b3f47" stopOpacity="0.28" />
+        </linearGradient>
+        <linearGradient id="pxg-rim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.35" />
+        </linearGradient>
         <path id="px-dots" d={dots.join("")} />
       </defs>
     </svg>
