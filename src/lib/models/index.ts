@@ -216,6 +216,11 @@ const TestimonialSchema = new Schema<any>(
     quote: { type: String, required: true },
     rating: { type: Number, default: 5 },
     avatar: { type: String, default: "" },
+    // Where the review was left (Google, Facebook, Clutch…) and a link to it, so visitors can check it
+    source: { type: String, default: "" },
+    sourceUrl: { type: String, default: "" },
+    reviewDate: { type: String, default: "" },
+    service: { type: String, default: "" },
     order: { type: Number, default: 0 },
     status: { type: String, enum: ["published", "draft"], default: "published" },
   },

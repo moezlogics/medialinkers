@@ -11,8 +11,8 @@ export async function categoryMeta(slug: string, n = 1): Promise<Metadata> {
   const path = `/blog/category/${cat.slug}${n > 1 ? `/page/${n}` : ""}`;
   return buildMetadata(settings, {
     seo: cat.seo,
-    title: `${cat.name} articles${n > 1 ? ` — Page ${n}` : ""}`,
-    description: cat.description || `Latest ${cat.name} articles, guides and tips from Media Linkers.`,
+    title: `${cat.name} Articles, Guides and Tips${n > 1 ? ` (Page ${n})` : ""}`,
+    description: cat.description && cat.description.length >= 110 ? cat.description : `${cat.description ? cat.description.replace(/\.?$/, ". ") : ""}Practical ${cat.name} articles, guides and tips from the ${settings.siteName} team to help your business grow online.`,
     path,
   });
 }

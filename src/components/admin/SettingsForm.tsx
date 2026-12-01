@@ -218,8 +218,7 @@ export default function SettingsForm({ mode = "settings" }: { mode?: "settings" 
             <FieldGrid
               {...sub("seo")}
               fields={[
-                { name: "defaultTitle", label: "Home / default title", type: "text", full: true },
-                { name: "titleTemplate", label: "Title template", type: "text", help: "%s is replaced by the page title, e.g. %s | Media Linkers" },
+                { name: "defaultTitle", label: "Home page title", type: "text", full: true, help: "Page titles are used exactly as written; the site name is never added after a separator." },
                 { name: "twitterHandle", label: "X / Twitter handle", type: "text", placeholder: "@medialinkers" },
                 { name: "defaultDescription", label: "Default meta description", type: "textarea" },
                 { name: "keywords", label: "Default keywords", type: "textarea" },

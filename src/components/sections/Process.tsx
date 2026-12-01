@@ -5,11 +5,12 @@ import type { SectionProps } from "./types";
 
 type Step = { title: string; text?: string; icon?: string };
 
-export default function Process({ data, headingAs = "h2" }: Omit<SectionProps, "ctx"> & { headingAs?: "h1" | "h2" }) {
+export default function Process({ data, headingAs = "h2", decor }: Omit<SectionProps, "ctx"> & { headingAs?: "h1" | "h2"; decor?: React.ReactNode }) {
   const steps: Step[] = (data.steps || []).filter((s: Step) => s.title);
   if (!steps.length) return null;
   return (
-    <section className="section">
+    <section className="relative isolate section">
+      {decor}
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} align="center" as={headingAs} />
         <ol className="relative grid gap-4 lg:gap-3" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(200px, 1fr))` }}>

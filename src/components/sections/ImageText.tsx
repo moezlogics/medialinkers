@@ -10,7 +10,8 @@ export default function ImageText({ data, ctx }: SectionProps) {
   const H = ctx.headingAs;
   const bullets: string[] = (data.bullets || []).filter(Boolean);
   return (
-    <section className="section">
+    <section className="relative isolate section">
+      {ctx.decor}
       <div className={cn("container-x grid items-center gap-8 lg:gap-14", data.image && "lg:grid-cols-2")}>
         <Reveal className={cn(data.imagePosition === "left" && "lg:order-2")}>
           {data.eyebrow && <p className="eyebrow mb-3 text-muted">{data.eyebrow}</p>}

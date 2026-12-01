@@ -57,7 +57,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do I need a physical office to rank locally?", "You need a real address or a defined service area to qualify for a Google Business Profile. We set up service-area businesses correctly so you can rank without showing a home address."],
       ["Can you manage multiple locations?", "Yes. We create and optimize a profile and a landing page for every branch, and keep your business details consistent everywhere."],
     ],
-    seo: ["Local SEO Services in Pakistan | Rank in Google Maps", "Local SEO services by Media Linkers: Google Business Profile optimization, citations, reviews and location pages to rank in Google Maps and “near me” searches.", "local seo services"],
+    seo: ["Local SEO Services in Pakistan to Rank in Google Maps", "Local SEO services by Media Linkers: Google Business Profile optimization, citations, reviews and location pages to rank in Google Maps and “near me” searches.", "local seo services"],
   },
   {
     parent: SEO, slug: "ai-seo", title: "AI SEO (AEO & GEO)", shortTitle: "AI SEO (AEO & GEO)", icon: "bot",
@@ -85,7 +85,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Does AI SEO replace traditional SEO?", "No — it builds on it. AI tools still rely on well-ranked, trusted, technically sound websites, so classic SEO remains the foundation."],
       ["Can you guarantee my brand appears in ChatGPT?", "No one can guarantee AI citations. What we can do is make your content the clearest, most trustworthy source on your topics, which is exactly what these systems look for."],
     ],
-    seo: ["AI SEO Services (AEO & GEO) | Rank in AI Search Results", "AI SEO services in Pakistan: Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) to get your brand cited by ChatGPT, Google AI Overviews and Perplexity.", "ai seo services"],
+    seo: ["AI SEO Services (AEO and GEO) to Rank in AI Search Results", "AI SEO services in Pakistan: Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) to get your brand cited by ChatGPT, Google AI Overviews and Perplexity.", "ai seo services"],
   },
   {
     parent: SEO, slug: "technical-seo", title: "Technical SEO", shortTitle: "Technical SEO", icon: "settings",
@@ -113,7 +113,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do you fix the issues or only report them?", "Both. We can implement the fixes directly or work alongside your developers, depending on your website platform."],
       ["Will technical SEO improve my website speed?", "Yes. Speed and Core Web Vitals optimization is a core part of the work — image optimization, caching, code clean-up and server improvements."],
     ],
-    seo: ["Technical SEO Services | Site Audit, Speed & Indexing Fixes", "Technical SEO services by Media Linkers: in-depth site audits, Core Web Vitals, crawling and indexing fixes, schema markup and safe website migrations.", "technical seo services"],
+    seo: ["Technical SEO Services for Site Audits, Speed and Indexing", "Technical SEO services by Media Linkers: in-depth site audits, Core Web Vitals, crawling and indexing fixes, schema markup and safe website migrations.", "technical seo services"],
   },
   {
     parent: SEO, slug: "on-page-seo", title: "On-Page SEO", shortTitle: "On-Page SEO", icon: "file",
@@ -141,7 +141,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do you rewrite my content?", "We optimize what works and rewrite what does not, always keeping your brand voice. Our content team can also write new pages where there are gaps."],
       ["How many pages do you optimize?", "It depends on your package and priorities. We start with the pages that have the highest traffic and revenue potential."],
     ],
-    seo: ["On-Page SEO Services in Pakistan | Optimize Every Page", "On-page SEO services: keyword mapping, title and meta optimization, content, headings, internal linking and image SEO to rank your pages higher.", "on-page seo services"],
+    seo: ["On-Page SEO Services in Pakistan to Optimize Every Page", "On-page SEO services: keyword mapping, title and meta optimization, content, headings, internal linking and image SEO to rank your pages higher.", "on-page seo services"],
   },
   {
     parent: SEO, slug: "off-page-seo", title: "Off-Page SEO & Link Building", shortTitle: "Off-Page SEO", icon: "link",
@@ -197,7 +197,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Can you optimize thousands of products?", "Yes. We combine templates, smart rules and manual work on your best sellers so large catalogues are optimized efficiently."],
       ["Will e-commerce SEO increase my sales?", "SEO brings more qualified visitors to your product pages. Combined with good pricing and user experience, that is what grows revenue."],
     ],
-    seo: ["E-commerce SEO Services | Shopify & WooCommerce SEO", "E-commerce SEO services in Pakistan for Shopify, WooCommerce and custom stores: product and category optimization, schema and site structure to grow sales.", "ecommerce seo services"],
+    seo: ["E-commerce SEO Services for Shopify and WooCommerce Stores", "E-commerce SEO services in Pakistan for Shopify, WooCommerce and custom stores: product and category optimization, schema and site structure to grow sales.", "ecommerce seo services"],
   },
   {
     parent: SEO, slug: "international-seo", title: "International SEO", shortTitle: "International SEO", icon: "globe",
@@ -225,7 +225,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Which markets can you target?", "Any market where your customers are. We research each country’s search behaviour and competition before recommending where to start."],
       ["Is translated content enough?", "No. We localize keywords, examples, currencies and tone so each version feels written for that market."],
     ],
-    seo: ["International SEO Services | Rank in Global Markets", "International SEO services by Media Linkers: hreflang, multi-country site structure, localized content and regional link building to grow in global markets.", "international seo services"],
+    seo: ["International SEO Services to Rank in Global Markets", "International SEO services by Media Linkers: hreflang, multi-country site structure, localized content and regional link building to grow in global markets.", "international seo services"],
   },
 
   /* ========================= Social media ========================= */
@@ -255,7 +255,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do you reply to comments and messages?", "Yes. Community management can be included so customers get quick, on-brand replies."],
       ["Is the ad budget included in your fee?", "No. Ad spend is paid directly to Meta; our fee covers strategy, creatives and management."],
     ],
-    seo: ["Facebook Marketing Services in Pakistan | Media Linkers", "Facebook marketing services: page management, content creation, community management and targeted Facebook ads that generate leads and sales.", "facebook marketing services"],
+    seo: ["Facebook Marketing Services in Pakistan for Growing Brands", "Facebook marketing services: page management, content creation, community management and targeted Facebook ads that generate leads and sales.", "facebook marketing services"],
   },
   {
     parent: SMM, slug: "instagram-marketing", title: "Instagram Marketing", shortTitle: "Instagram Marketing", icon: "instagram",
@@ -283,7 +283,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Can you grow our followers?", "We grow real, relevant followers through content, collaborations and ads — never bots or fake followers."],
       ["Can we sell products on Instagram?", "Yes. We set up Instagram Shopping where it is available and build a clear path from post to purchase."],
     ],
-    seo: ["Instagram Marketing Services in Pakistan | Reels, Content & Ads", "Instagram marketing services by Media Linkers: reels, grid and story design, growth strategy, influencer collaborations and Instagram ads.", "instagram marketing services"],
+    seo: ["Instagram Marketing Services in Pakistan for Reels and Ads", "Instagram marketing services by Media Linkers: reels, grid and story design, growth strategy, influencer collaborations and Instagram ads.", "instagram marketing services"],
   },
   {
     parent: SMM, slug: "linkedin-marketing", title: "LinkedIn Marketing", shortTitle: "LinkedIn Marketing", icon: "linkedin",
@@ -311,7 +311,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do you manage personal profiles too?", "Yes. We can write for and manage founder and executive profiles, which often get more reach than company pages."],
       ["How do LinkedIn ads compare in cost?", "Clicks usually cost more than on other platforms, but targeting is far more precise for B2B audiences."],
     ],
-    seo: ["LinkedIn Marketing Services for B2B | Media Linkers", "LinkedIn marketing services: company page optimization, thought-leadership content, LinkedIn ads and B2B lead generation campaigns.", "linkedin marketing services"],
+    seo: ["LinkedIn Marketing Services for B2B Companies", "LinkedIn marketing services: company page optimization, thought-leadership content, LinkedIn ads and B2B lead generation campaigns.", "linkedin marketing services"],
   },
   {
     parent: SMM, slug: "tiktok-marketing", title: "TikTok Marketing", shortTitle: "TikTok Marketing", icon: "tiktok",
@@ -339,7 +339,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do we need to appear on camera?", "Not necessarily. Product demos, voice-overs, animations and creator content all work."],
       ["Can TikTok videos be reused elsewhere?", "Yes. We edit versions for Instagram Reels and YouTube Shorts to get more from every video."],
     ],
-    seo: ["TikTok Marketing Services in Pakistan | Videos & Ads", "TikTok marketing services: short-form video production, trend research, creator partnerships and TikTok ads to grow your brand.", "tiktok marketing services"],
+    seo: ["TikTok Marketing Services in Pakistan for Videos and Ads", "TikTok marketing services: short-form video production, trend research, creator partnerships and TikTok ads to grow your brand.", "tiktok marketing services"],
   },
 
   /* ========================= Content writing ========================= */
@@ -369,7 +369,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Can you publish directly on our website?", "Yes. We can upload, format and publish posts on your CMS, including this website’s admin panel."],
       ["Who chooses the topics?", "We propose topics based on keyword research and your goals; you approve the calendar before we write."],
     ],
-    seo: ["Blog Writing Services in Pakistan | SEO Blog Posts", "Blog writing services by Media Linkers: keyword-researched, SEO-optimized blog posts and content calendars that grow organic traffic and leads.", "blog writing services"],
+    seo: ["SEO Blog Writing Services in Pakistan", "Blog writing services by Media Linkers: keyword-researched, SEO-optimized blog posts and content calendars that grow organic traffic and leads.", "blog writing services"],
   },
   {
     parent: CONTENT, slug: "website-content-writing", title: "Website Content Writing", shortTitle: "Website Content", icon: "layout",
@@ -397,7 +397,7 @@ export const SUB_SERVICES: SubService[] = [
       ["How many revisions are included?", "Revision rounds are included so the copy matches your voice; the number depends on the project scope."],
       ["Can you write content for a new website?", "Yes. We often work alongside designers and developers so copy and design are built together."],
     ],
-    seo: ["Website Content Writing Services | SEO Web Copy", "Website content writing services: SEO-friendly homepage, about, service and landing page copy that explains your offer clearly and converts visitors.", "website content writing services"],
+    seo: ["Website Content Writing Services for SEO Web Copy", "Website content writing services: SEO-friendly homepage, about, service and landing page copy that explains your offer clearly and converts visitors.", "website content writing services"],
   },
   {
     parent: CONTENT, slug: "product-description-writing", title: "Product Description Writing", shortTitle: "Product Descriptions", icon: "ecommerce",
@@ -425,7 +425,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do you write marketplace listings?", "Yes. We follow each marketplace’s format, character limits and keyword rules."],
       ["What do you need from us?", "Product details, images or links, and any brand guidelines. We handle the research and keywords."],
     ],
-    seo: ["Product Description Writing Services | E-commerce Copy", "Product description writing services for online stores: unique, SEO-friendly, benefit-led descriptions and category content that boost rankings and sales.", "product description writing services"],
+    seo: ["Product Description Writing Services for E-commerce Stores", "Product description writing services for online stores: unique, SEO-friendly, benefit-led descriptions and category content that boost rankings and sales.", "product description writing services"],
   },
   {
     parent: CONTENT, slug: "copywriting", title: "Copywriting", shortTitle: "Copywriting", icon: "megaphone",
@@ -453,7 +453,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Which languages do you write in?", "We write campaign copy in English, and can adapt messaging for Urdu-speaking audiences where needed."],
       ["Can you provide versions for testing?", "Yes. For ads and landing pages we provide variations so you can A/B test."],
     ],
-    seo: ["Copywriting Services in Pakistan | Ads, Emails & Landing Pages", "Professional copywriting services: ad copy, landing pages, email campaigns, social captions and brand messaging that drive clicks and conversions.", "copywriting services"],
+    seo: ["Copywriting Services in Pakistan for Ads and Landing Pages", "Professional copywriting services: ad copy, landing pages, email campaigns, social captions and brand messaging that drive clicks and conversions.", "copywriting services"],
   },
 
   /* ====================== Web design & development ====================== */
@@ -483,7 +483,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Can you fix or speed up my existing WordPress site?", "Yes. We audit, clean up and optimize existing sites, and fix errors or compromised installs."],
       ["Will I be able to update the site myself?", "Yes. We set up an easy editor and give your team a walkthrough."],
     ],
-    seo: ["WordPress Development Services in Pakistan | Custom WP Sites", "WordPress development services: custom themes, WooCommerce, speed optimization, security and maintenance for fast, SEO-friendly websites.", "wordpress development services"],
+    seo: ["Custom WordPress Development Services in Pakistan", "WordPress development services: custom themes, WooCommerce, speed optimization, security and maintenance for fast, SEO-friendly websites.", "wordpress development services"],
   },
   {
     parent: WEB, slug: "ecommerce-website-development", title: "E-commerce Website Development", shortTitle: "E-commerce Websites", icon: "store",
@@ -511,7 +511,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Can you integrate local payment options?", "Yes. We integrate the payment gateways and delivery services that suit your market, including cash on delivery."],
       ["Can you migrate my existing store?", "Yes. We move products, customers and orders and set up redirects so you keep your SEO."],
     ],
-    seo: ["E-commerce Website Development in Pakistan | Shopify & WooCommerce", "E-commerce website development: Shopify, WooCommerce and custom online stores with fast checkout, payment and delivery integrations.", "ecommerce website development"],
+    seo: ["Shopify and WooCommerce Website Development in Pakistan", "E-commerce website development: Shopify, WooCommerce and custom online stores with fast checkout, payment and delivery integrations.", "ecommerce website development"],
   },
   {
     parent: WEB, slug: "custom-web-design", title: "Custom Web Design (UI/UX)", shortTitle: "Custom Web Design", icon: "palette",
@@ -539,7 +539,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do you offer design only, without development?", "Yes. We can deliver designs for your own developers or build the site ourselves."],
       ["Is the design mobile friendly?", "Always. We design for mobile, tablet and desktop from the start."],
     ],
-    seo: ["Custom Web Design Services in Pakistan | UI/UX Design", "Custom web design services: UX research, wireframes and UI design in Figma for distinctive, responsive websites that convert.", "custom web design services"],
+    seo: ["Custom Web Design and UI/UX Services in Pakistan", "Custom web design services: UX research, wireframes and UI design in Figma for distinctive, responsive websites that convert.", "custom web design services"],
   },
   {
     parent: WEB, slug: "landing-page-design", title: "Landing Page Design", shortTitle: "Landing Pages", icon: "layout",
@@ -567,7 +567,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Can it connect to our CRM or WhatsApp?", "Yes. Forms can send leads to your CRM, email, a spreadsheet or WhatsApp."],
       ["Do you also run the ads?", "Yes. Our PPC team can manage campaigns so ads and landing pages are optimized together."],
     ],
-    seo: ["Landing Page Design Services | High-Converting Pages", "Landing page design services: conversion-focused design, copy, fast development, tracking and A/B testing for ads and campaigns.", "landing page design services"],
+    seo: ["High-Converting Landing Page Design Services", "Landing page design services: conversion-focused design, copy, fast development, tracking and A/B testing for ads and campaigns.", "landing page design services"],
   },
   {
     parent: WEB, slug: "website-maintenance", title: "Website Maintenance & Support", shortTitle: "Website Maintenance", icon: "wrench",
@@ -595,7 +595,7 @@ export const SUB_SERVICES: SubService[] = [
       ["How fast do you respond to issues?", "Urgent issues are handled with priority; response times depend on your plan."],
       ["Are small changes included?", "Plans include a set amount of time each month for content and small design updates."],
     ],
-    seo: ["Website Maintenance Services in Pakistan | Support Plans", "Website maintenance and support: updates, backups, security monitoring, speed checks and content changes to keep your site fast and secure.", "website maintenance services"],
+    seo: ["Website Maintenance and Support Plans in Pakistan", "Website maintenance and support: updates, backups, security monitoring, speed checks and content changes to keep your site fast and secure.", "website maintenance services"],
   },
 
   /* ============================== PPC ============================== */
@@ -625,7 +625,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Do I own the ad account?", "Yes. Campaigns run in your own account, so you keep full access and all the data."],
       ["How soon will I get leads?", "Campaigns can start generating clicks soon after launch; performance improves as we gather data and optimize."],
     ],
-    seo: ["Google Ads Management Services in Pakistan | PPC Experts", "Google Ads management services: search, display and Performance Max campaigns, conversion tracking and ongoing optimization for more leads at lower cost.", "google ads management services"],
+    seo: ["Google Ads Management Services in Pakistan by PPC Experts", "Google Ads management services: search, display and Performance Max campaigns, conversion tracking and ongoing optimization for more leads at lower cost.", "google ads management services"],
   },
   {
     parent: PPC, slug: "facebook-instagram-ads", title: "Facebook & Instagram Ads", shortTitle: "Meta Ads", icon: "meta",
@@ -653,7 +653,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Can ads send leads to WhatsApp?", "Yes. Click-to-WhatsApp and Messenger campaigns are a good fit for many local businesses."],
       ["What budget do I need?", "You can start small, test, and scale what works. We advise a minimum based on your goals."],
     ],
-    seo: ["Facebook & Instagram Ads Management | Meta Ads Agency", "Meta ads management: Facebook and Instagram ad strategy, creatives, pixel setup, retargeting and scaling for leads and online sales.", "facebook ads management"],
+    seo: ["Facebook and Instagram Ads Management by a Meta Ads Agency", "Meta ads management: Facebook and Instagram ad strategy, creatives, pixel setup, retargeting and scaling for leads and online sales.", "facebook ads management"],
   },
   {
     parent: PPC, slug: "google-shopping-ads", title: "Google Shopping Ads", shortTitle: "Shopping Ads", icon: "ecommerce",
@@ -681,7 +681,7 @@ export const SUB_SERVICES: SubService[] = [
       ["Why are my products disapproved?", "Usually feed or policy issues. We diagnose and fix disapprovals as part of setup."],
       ["Can I advertise only my best sellers?", "Yes. We structure campaigns so budget goes to the products with the best margin and demand."],
     ],
-    seo: ["Google Shopping Ads Management | Product Listing Ads", "Google Shopping ads management: Merchant Center setup, product feed optimization and campaigns that grow e-commerce revenue.", "google shopping ads management"],
+    seo: ["Google Shopping Ads Management for Product Listings", "Google Shopping ads management: Merchant Center setup, product feed optimization and campaigns that grow e-commerce revenue.", "google shopping ads management"],
   },
   {
     parent: PPC, slug: "remarketing", title: "Remarketing & Retargeting", shortTitle: "Remarketing", icon: "repeat",
@@ -709,6 +709,6 @@ export const SUB_SERVICES: SubService[] = [
       ["What do I need to start?", "Tracking tags on your website and enough visitors to build audiences. We handle the setup."],
       ["Does it work for service businesses?", "Yes. We retarget people who visited key pages or started but did not finish a form."],
     ],
-    seo: ["Remarketing & Retargeting Services | Google & Meta Ads", "Remarketing services: audience segmentation, dynamic product ads and cart-abandonment campaigns on Google and Meta to win back visitors.", "remarketing services"],
+    seo: ["Remarketing and Retargeting Services for Google and Meta Ads", "Remarketing services: audience segmentation, dynamic product ads and cart-abandonment campaigns on Google and Meta to win back visitors.", "remarketing services"],
   },
 ];

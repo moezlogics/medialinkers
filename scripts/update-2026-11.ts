@@ -100,7 +100,7 @@ async function main() {
       schemaType: "CollectionPage",
       showInSitemap: true,
       seo: {
-        metaTitle: "Case Studies — Real SEO & Digital Marketing Results | Media Linkers",
+        metaTitle: "SEO and Digital Marketing Case Studies with Real Results",
         metaDescription: "Real results from Media Linkers clients: 84K+ organic clicks and 8.5M+ Google impressions across real estate, B2B, chemicals and e-commerce. See the data.",
       },
       sections: [

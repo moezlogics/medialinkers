@@ -35,7 +35,8 @@ export default function Features({ data, ctx }: SectionProps) {
   if (!items.length) return null;
   const dark = data.variant === "dark";
   return (
-    <section className={cn("section", dark && "bg-ink text-white")}>
+    <section className={cn("section relative isolate", dark && "bg-ink text-white")}>
+      {ctx.decor}
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} dark={dark} as={ctx.headingAs} />
         <FeatureGrid items={items} columns={data.columns} dark={dark} />

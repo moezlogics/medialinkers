@@ -9,6 +9,7 @@ import { Icon } from "@/lib/icons";
 import { isPreview } from "@/lib/preview";
 import PreviewBanner from "@/components/site/PreviewBanner";
 import AuditDialog from "@/components/site/AuditDialog";
+import { PixelDefs } from "@/components/shapes/PixelShapes";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, services] = await Promise.all([getSettings(), getServices()]);
@@ -33,7 +34,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       {preview && <PreviewBanner />}
-      <JsonLd data={organizationLd(settings)} />
+      <PixelDefs />
+      <JsonLd data={organizationLd(settings, services)} />
       <Header
         settings={{ nav: settings.nav, announcement: settings.announcement, logo: settings.logo, logoDark: settings.logoDark, siteName: settings.siteName, headerCta: settings.headerCta, contact: settings.contact }}
         services={links}

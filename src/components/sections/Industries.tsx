@@ -9,7 +9,8 @@ export default function Industries({ data, ctx }: SectionProps) {
   const items: Ind[] = (data.items || []).filter((i: Ind) => i.title);
   if (!items.length) return null;
   return (
-    <section className="section bg-white">
+    <section className="relative isolate section bg-white">
+      {ctx.decor}
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} align="center" as={ctx.headingAs} />
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-3 lg:grid-cols-5">

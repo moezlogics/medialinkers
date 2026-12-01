@@ -13,7 +13,8 @@ export default async function Blog({ data, ctx }: SectionProps) {
     <Link href={data.cta.href || "/blog"} className="btn btn-dark shrink-0">{data.cta.label} <ArrowUpRight className="size-4" /></Link>
   ) : null;
   return (
-    <section className="section">
+    <section className="relative isolate section">
+      {ctx.decor}
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} action={action} as={ctx.headingAs} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import Highlight from "@/components/site/Highlight";
 import { Magnetic } from "@/components/site/motion";
 import { Reveal } from "@/components/site/Reveal";
-import Scene3D from "@/components/three/Scene3D";
+import PixelShapes from "@/components/shapes/PixelShapes";
 import { cn } from "@/lib/utils";
 import type { SectionProps } from "./types";
 
@@ -14,8 +14,8 @@ export default function Cta({ data, ctx }: SectionProps) {
   return (
     <section className="section">
       <div className="container-x">
-        <Reveal className={cn("grain relative overflow-hidden rounded-[2rem] p-7 sm:p-12 lg:p-16", tone)}>
-          <Scene3D variant="dark" />
+        <Reveal className={cn("grain relative isolate overflow-hidden rounded-[2rem] p-7 sm:p-12 lg:p-16", tone)}>
+          <PixelShapes variant="dark" theme={v === "lime" ? "limeCard" : v === "dark" ? "default" : "accentCard"} />
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-3xl">
               {data.eyebrow && <p className={cn("eyebrow mb-4", v === "lime" ? "text-ink/60" : "text-white/60")}>{data.eyebrow}</p>}

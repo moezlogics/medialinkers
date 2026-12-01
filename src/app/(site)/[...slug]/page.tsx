@@ -5,7 +5,8 @@ import PageView from "@/components/site/PageView";
 import ServiceView from "@/components/site/ServiceView";
 import { getPage, getRedirect, getService, getServiceById, getServices, getSettings } from "@/lib/data";
 import { isPreview } from "@/lib/preview";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, pageAutoMeta } from "@/lib/seo";
+import { serviceTitle } from "@/lib/seo-text";
 import { serviceUrl } from "@/lib/utils";
 
 export const revalidate = 3600;
@@ -61,10 +62,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const path = toPath(slug);
   const [settings, found] = await Promise.all([getSettings(), resolve(path, await isPreview())]);
-  if (found.kind === "page") return buildMetadata(settings, { seo: found.page.seo, title: found.page.title, path: `/${path}` });
+  if (found.kind === "page") return buildMetadata(settings, { seo: found.page.seo, ...pageAutoMeta(found.page), path: `/${path}` });
   if (found.kind === "service") {
     const { service, parent } = found;
-    return buildMetadata(settings, { seo: service.seo, title: service.title, description: service.excerpt, path: serviceUrl(service, parent), image: service.image });
+    return buildMetadata(settings, {
+      seo: service.seo,
+      title: serviceTitle(service.title, service.heroTitle),
+      description: service.excerpt || service.heroText,
+      path: serviceUrl(service, parent),
+      image: service.image,
+      modifiedTime: service.updatedAt,
+    });
   }
   return { title: "Page not found", robots: { index: false } };
 }

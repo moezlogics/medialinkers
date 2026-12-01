@@ -272,7 +272,7 @@ export default function ProjectEditor({ initial, titleTemplate }: { initial: (Pr
 
       {tab === "seo" && (
         <Card>
-          <SeoPanel seo={p.seo || {}} onChange={(v) => set("seo", v)} fallbackTitle={`${p.title} — Case Study`} fallbackDescription={p.excerpt} path={`/case-studies/${p.slug}`} content={[p.challenge, p.outcome, p.content].join(" ")} titleTemplate={titleTemplate} />
+          <SeoPanel seo={p.seo || {}} onChange={(v) => set("seo", v)} fallbackTitle={p.title} fallbackDescription={p.excerpt} path={`/case-studies/${p.slug}`} content={[p.challenge, p.outcome, p.content].join(" ")} titleTemplate={titleTemplate} />
         </Card>
       )}
     </div>

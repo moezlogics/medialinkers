@@ -2,7 +2,7 @@ import { Check, FileSearch, Gauge, Link2, ListChecks, MapPin, Search } from "luc
 import Highlight from "@/components/site/Highlight";
 import AuditRequestForm from "@/components/site/AuditRequestForm";
 import { Reveal } from "@/components/site/Reveal";
-import Scene3D from "@/components/three/Scene3D";
+import PixelShapes from "@/components/shapes/PixelShapes";
 import type { SectionProps } from "./types";
 
 const COVERS = [
@@ -19,9 +19,7 @@ export default function AuditCta({ data }: Omit<SectionProps, "ctx">) {
     <section className="section" id="audit">
       <div className="container-x">
         <Reveal className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:p-10 lg:p-14">
-          <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full opacity-70 lg:w-3/5" aria-hidden="true">
-            <Scene3D variant="dark" theme="audit" />
-          </div>
+          <PixelShapes variant="dark" theme="audit" className="opacity-80" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.35fr_1fr]">
             <div>
               {data.eyebrow && <p className="eyebrow mb-3 text-white/60">{data.eyebrow}</p>}

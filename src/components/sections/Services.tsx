@@ -46,7 +46,8 @@ export default function Services({ data, ctx }: SectionProps) {
 
   if (data.layout === "list") {
     return (
-      <section className="section">
+      <section className="relative isolate section">
+        {ctx.decor}
         <div className="container-x">
           <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} action={action} as={ctx.headingAs} />
           <ul className="border-t border-line">
@@ -80,7 +81,8 @@ export default function Services({ data, ctx }: SectionProps) {
   }
 
   return (
-    <section className="section" id="services">
+    <section className="relative isolate section" id="services">
+      {ctx.decor}
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} action={action} as={ctx.headingAs} />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">

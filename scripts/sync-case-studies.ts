@@ -1,6 +1,7 @@
 /**
- * Adds new case studies (and any missing screenshots) to the database. Safe to run on
- * every deploy: case studies that already exist are never overwritten.
+ * Adds new case studies (and any missing screenshots) to the database and applies small
+ * content fixes (renamed case studies, meta titles). Safe to run on every deploy: content
+ * edited in the admin panel is never overwritten.
  * Run: npx tsx scripts/sync-case-studies.ts
  */
 import { config } from "dotenv";
@@ -8,7 +9,8 @@ import { config } from "dotenv";
 config({ path: [".env.local", ".env"], quiet: true });
 import mongoose from "mongoose";
 import { importCaseStudies } from "./import-case-studies";
-import { Media, Page, Project } from "../src/lib/models";
+import { Media, Page, Post, Project, Service } from "../src/lib/models";
+import { NEW_PAGE_TITLES, RETITLED } from "./seo-titles";
 
 // Case studies that were renamed (old slug → new slug) and screenshots that were renamed.
 // The old entries are removed so the new anonymous versions are created in their place.
@@ -39,11 +41,28 @@ export const CASE_STUDY_STATS = [
   { value: "6", label: "Countries · 15+ industries" },
 ];
 
+/** Meta titles without "| Media Linkers"-style separators; only titles still in their old wording change. */
+async function applyTitleFixes() {
+  let n = 0;
+  for (const [from, to] of Object.entries(RETITLED)) {
+    for (const M of [Page, Service, Project, Post]) {
+      const r = await (M as typeof Page).updateMany({ "seo.metaTitle": from }, { $set: { "seo.metaTitle": to } });
+      n += r.modifiedCount;
+    }
+  }
+  for (const [slug, title] of Object.entries(NEW_PAGE_TITLES)) {
+    const r = await Page.updateOne({ slug, $or: [{ "seo.metaTitle": "" }, { "seo.metaTitle": { $exists: false } }] }, { $set: { "seo.metaTitle": title } });
+    n += r.modifiedCount;
+  }
+  if (n) console.log(`  ↻ meta titles updated: ${n}`);
+}
+
 async function main() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI missing — add it to .env or .env.local");
   await mongoose.connect(uri);
   await applyRenames();
+  await applyTitleFixes();
   await importCaseStudies();
   // Refresh the totals on /case-studies only while they still show the first-launch numbers
   const res = await Page.updateOne(

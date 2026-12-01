@@ -23,6 +23,8 @@ import Cta from "./Cta";
 import Embed from "./Embed";
 import type { Section } from "@/lib/types";
 import type { SectionCtx } from "./types";
+import PixelShapes from "@/components/shapes/PixelShapes";
+import { themeForPage } from "@/components/shapes/themes";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const MAP: Record<string, (p: { data: any; ctx: SectionCtx }) => any> = {
@@ -30,10 +32,10 @@ const MAP: Record<string, (p: { data: any; ctx: SectionCtx }) => any> = {
   pageHero: PageHero,
   logos: Logos,
   marquee: Marquee,
-  statement: ({ data }) => <Statement data={data} />,
+  statement: ({ data, ctx }) => <Statement data={data} decor={ctx.decor} />,
   services: Services,
   stats: Stats,
-  process: ({ data, ctx }) => <Process data={data} headingAs={ctx.headingAs} />,
+  process: ({ data, ctx }) => <Process data={data} headingAs={ctx.headingAs} decor={ctx.decor} />,
   features: Features,
   imageText: ImageText,
   richText: RichText,
@@ -51,13 +53,21 @@ const MAP: Record<string, (p: { data: any; ctx: SectionCtx }) => any> = {
   embed: Embed,
 };
 
+/** Sections that get decorative shapes (heroes, CTAs and contact draw their own). */
+const DECORATED = new Set(["statement", "services", "stats", "process", "features", "imageText", "industries", "testimonials", "work", "pricing", "faq", "blog", "team"]);
+
 export default function SectionRenderer({ sections, ctx }: { sections: Section[]; ctx: Omit<SectionCtx, "headingAs"> }) {
   const visible = sections.filter((s) => s.enabled !== false && MAP[s.type]);
+  const theme = themeForPage(ctx.page?.slug);
+  let n = 0;
   return (
     <>
       {visible.map((s, i) => {
         const C = MAP[s.type];
-        return <C key={s.uid || i} data={s.data || {}} ctx={{ ...ctx, headingAs: i === 0 ? "h1" : "h2" }} />;
+        const data = s.data || {};
+        // A few soft shapes in the margins of ordinary sections; each section gets a different arrangement
+        const decor = DECORATED.has(s.type) && data.shapes !== "none" ? <PixelShapes theme={theme} seed={n++} dark={s.type === "stats" ? data.variant !== "light" : data.variant === "dark"} /> : null;
+        return <C key={s.uid || i} data={data} ctx={{ ...ctx, headingAs: i === 0 ? "h1" : "h2", decor }} />;
       })}
     </>
   );

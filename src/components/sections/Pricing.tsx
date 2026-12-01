@@ -9,7 +9,8 @@ export default function Pricing({ data, ctx }: SectionProps) {
     .map((s) => ({ slug: s.slug, title: s.shortTitle || s.title, packages: s.packages }));
   if (!groups.length) return null;
   return (
-    <section className="section" id="packages">
+    <section className="relative isolate section" id="packages">
+      {ctx.decor}
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} align="center" as={ctx.headingAs} />
         <PricingTabs groups={groups} />

@@ -159,7 +159,7 @@ async function main() {
         ],
         faqs: SEO_FAQS,
         seo: {
-          metaTitle: "SEO Services in Pakistan To Get Rank Higher on Search Engines",
+          metaTitle: "SEO Services in Pakistan to Rank Higher on Google",
           metaDescription: "Professional SEO services in Pakistan by Media Linkers. Technical, local, e-commerce and AI search (AEO) optimization to rank higher on Google and grow leads.",
           focusKeyword: "seo services in pakistan",
         },
@@ -248,7 +248,7 @@ async function main() {
           { q: "Can you write for my industry?", a: "Yes. We research each topic deeply and have written for e-commerce, healthcare, travel, finance, education and more." },
         ],
         seo: {
-          metaTitle: "SEO Content Writing Services | Best Agency in Pakistan",
+          metaTitle: "Best SEO Content Writing Services in Pakistan",
           metaDescription: "Media Linkers is a leading SEO content writing agency in Pakistan — blogs, website copy and articles that boost rankings, fast indexing and leads.",
           focusKeyword: "seo content writing services",
         },
@@ -290,7 +290,7 @@ async function main() {
           { q: "Do you offer website maintenance?", a: "Yes, we offer ongoing support plans for updates, security, backups and improvements." },
         ],
         seo: {
-          metaTitle: "Best Web Design and Development Services Agency Pakistan",
+          metaTitle: "Best Web Design and Development Services in Pakistan",
           metaDescription: "Professional web design and development services in Pakistan by Media Linkers — modern, fast, mobile-friendly and SEO-ready websites that convert.",
           focusKeyword: "web design and development services pakistan",
         },
@@ -332,7 +332,7 @@ async function main() {
           { q: "How quickly will I see results?", a: "PPC can generate traffic and leads within days of launch; performance improves over the first weeks as we optimize." },
         ],
         seo: {
-          metaTitle: "Best PPC Advertising Services Agency Pakistan",
+          metaTitle: "Best PPC Advertising Services in Pakistan",
           metaDescription: "Expert PPC advertising services in Pakistan for instant traffic and leads. Google Ads, Facebook ads and complete paid ad management by Media Linkers.",
           focusKeyword: "ppc advertising services pakistan",
         },
@@ -505,7 +505,7 @@ async function main() {
       },
       {
         title: "About Us", slug: "about-us", system: true, schemaType: "AboutPage",
-        seo: { metaTitle: "About Media Linkers — Digital Marketing Agency Since 2008", metaDescription: "Meet Media Linkers: a Pakistani digital marketing agency helping businesses grow with SEO, content, social media, PPC and web development since 2008." },
+        seo: { metaTitle: "About Media Linkers, a Digital Marketing Agency Since 2008", metaDescription: "Meet Media Linkers: a Pakistani digital marketing agency helping businesses grow with SEO, content, social media, PPC and web development since 2008." },
         sections: [
           sec("pageHero", { eyebrow: "About us", title: "Not just marketers — your *growth partners*", text: "Since 2008, Media Linkers has helped businesses grow sales, generate leads, build brand awareness, and connect with their audience.", primaryCta: { label: "Work with us", href: "/contact-us" } }),
           sec("statement", { eyebrow: "Our mission", text: "Our mission is simple: make digital marketing honest, measurable and profitable for every business we work with — from local startups to international brands.", stats: [{ value: "2008", label: "Founded" }, { value: "17+", label: "Years" }, { value: "90%", label: "Client retention" }], cta: { label: "", href: "" } }),
@@ -526,7 +526,7 @@ async function main() {
       },
       {
         title: "Services", slug: "services", system: true, schemaType: "CollectionPage",
-        seo: { metaTitle: "Digital Marketing Services in Pakistan | Media Linkers", metaDescription: "SEO, social media marketing, content writing, PPC advertising, web design & development and analytics services by Media Linkers, Pakistan." },
+        seo: { metaTitle: "Digital Marketing Services in Pakistan for Every Business", metaDescription: "SEO, social media marketing, content writing, PPC advertising, web design & development and analytics services by Media Linkers, Pakistan." },
         sections: [
           sec("pageHero", { eyebrow: "Services", title: "Digital marketing services that *grow* revenue", text: "Pick one service or combine them into a complete growth plan. Every service is built around measurable results.", primaryCta: { label: "Get a free proposal", href: "/contact-us" }, secondaryCta: { label: "See pricing", href: "/pricing" } }),
           sec("services", { eyebrow: "", title: "", layout: "list" }),
@@ -538,12 +538,12 @@ async function main() {
       },
       {
         title: "Contact Us", slug: "contact-us", system: true, schemaType: "ContactPage",
-        seo: { metaTitle: "Contact Media Linkers — Get a Free Proposal", metaDescription: "Have a project in mind? Contact Media Linkers for SEO, social media, PPC and web design. Get a free consultation and proposal." },
+        seo: { metaTitle: "Contact Media Linkers for a Free Digital Marketing Proposal", metaDescription: "Have a project in mind? Contact Media Linkers for SEO, social media, PPC and web design. Get a free consultation and proposal." },
         sections: [sec("contact"), sec("faq", { items: GENERAL_FAQS.slice(0, 4) })],
       },
       {
         title: "Pricing", slug: "pricing", system: true, schemaType: "WebPage",
-        seo: { metaTitle: "Digital Marketing Packages & Pricing | Media Linkers", metaDescription: "Transparent SEO and social media marketing packages in Pakistan. Compare plans and pick the one that fits your goals." },
+        seo: { metaTitle: "Digital Marketing Packages and Pricing in Pakistan", metaDescription: "Transparent SEO and social media marketing packages in Pakistan. Compare plans and pick the one that fits your goals." },
         sections: [
           sec("pageHero", { eyebrow: "Pricing", title: "Simple, transparent *packages*", text: "Monthly plans with no hidden fees. Need something custom? We’ll build a plan around your goals." }),
           sec("pricing", { eyebrow: "", title: "", text: "" }),
@@ -553,7 +553,7 @@ async function main() {
       },
       {
         title: "SEO Packages", slug: "seo-packages", system: false, schemaType: "WebPage",
-        seo: { metaTitle: "SEO Packages in Pakistan | Affordable Monthly SEO Plans", metaDescription: "Affordable monthly SEO packages in Pakistan: Basic, Standard and Premium plans with keyword research, on-page, technical SEO, content and backlinks." },
+        seo: { metaTitle: "Affordable Monthly SEO Packages in Pakistan", metaDescription: "Affordable monthly SEO packages in Pakistan: Basic, Standard and Premium plans with keyword research, on-page, technical SEO, content and backlinks." },
         sections: [
           sec("pageHero", { eyebrow: "SEO packages", title: "SEO packages that *pay* for themselves", text: "Pick a plan that matches your stage of growth.", primaryCta: { label: "Free SEO audit", href: "#free-audit" } }),
           sec("pricing", { eyebrow: "", title: "", service: "seo-services" }),
@@ -577,7 +577,7 @@ async function main() {
       },
       {
         title: "Case Studies", slug: "case-studies", system: true, schemaType: "CollectionPage",
-        seo: { metaTitle: "Case Studies — Real SEO & Digital Marketing Results | Media Linkers", metaDescription: "Real results from Media Linkers clients: 850K+ organic clicks and 90M+ Google impressions across 6 countries — SEO, local SEO, AI visibility and web development." },
+        seo: { metaTitle: "SEO and Digital Marketing Case Studies with Real Results", metaDescription: "Real results from Media Linkers clients: 850K+ organic clicks and 90M+ Google impressions across 6 countries — SEO, local SEO, AI visibility and web development." },
         sections: [
           sec("pageHero", { eyebrow: "Case studies", title: "Results you can *verify*", text: "Real numbers from our clients’ own Google Search Console and store dashboards. No mock-ups, no projections — just the growth we delivered.", primaryCta: { label: "Get results like these", href: "/contact-us" }, secondaryCta: { label: "Free SEO audit", href: "#free-audit" } }),
           sec("stats", { eyebrow: "At a glance", title: "What these clients *gained*", items: [{ value: "850K+", label: "Organic clicks delivered" }, { value: "90M+", label: "Google search impressions" }, { value: "31×", label: "Biggest traffic jump" }, { value: "6", label: "Countries · 15+ industries" }] }),
@@ -590,11 +590,11 @@ async function main() {
       },
       {
         title: "FAQs", slug: "faqs", system: false, schemaType: "FAQPage",
-        seo: { metaTitle: "Frequently Asked Questions | Media Linkers", metaDescription: "Answers to common questions about Media Linkers’ SEO, social media, PPC and web design services, pricing and results." },
+        seo: { metaTitle: "Digital Marketing and SEO FAQs Answered by Our Experts", metaDescription: "Answers to common questions about Media Linkers’ SEO, social media, PPC and web design services, pricing and results." },
         sections: [sec("pageHero", { eyebrow: "FAQs", title: "Questions? We’ve got *answers*" }), sec("faq", { eyebrow: "", title: "General", items: GENERAL_FAQS }), sec("faq", { eyebrow: "", title: "SEO", items: SEO_FAQS }), sec("cta")],
       },
       {
-        title: "Privacy Policy", slug: "privacy-policy", system: false, schemaType: "WebPage",
+        title: "Privacy Policy", slug: "Media Linkers Privacy Policy", system: false, schemaType: "WebPage",
         seo: { metaDescription: "How Media Linkers collects, uses and protects your personal information." },
         sections: [
           sec("pageHero", { title: "Privacy *Policy*", eyebrow: "Legal" }),
@@ -602,7 +602,7 @@ async function main() {
         ],
       },
       {
-        title: "Terms & Conditions", slug: "terms-conditions", system: false, schemaType: "WebPage",
+        title: "Terms & Conditions", slug: "Media Linkers Terms and Conditions", system: false, schemaType: "WebPage",
         seo: { metaDescription: "Terms and conditions for using the Media Linkers website and services." },
         sections: [
           sec("pageHero", { title: "Terms & *Conditions*", eyebrow: "Legal" }),

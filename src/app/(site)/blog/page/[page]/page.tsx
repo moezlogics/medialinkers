@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import PageView from "@/components/site/PageView";
 import { getPage, getSettings } from "@/lib/data";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, pageAutoMeta } from "@/lib/seo";
+import { cleanTitle } from "@/lib/seo-text";
 
 export const revalidate = 3600;
 export async function generateStaticParams() {
@@ -15,7 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page: n } = await params;
   const [page, settings] = await Promise.all([getPage("blog"), getSettings()]);
   if (!page) return {};
-  return buildMetadata(settings, { seo: { ...page.seo, metaTitle: "", canonical: "" }, title: `${page.title} — Page ${n}`, path: `/blog/page/${n}` });
+  const auto = pageAutoMeta(page);
+  const base = cleanTitle(page.seo?.metaTitle || auto.title, settings.siteName);
+  // Each page of the archive is its own canonical URL with its own title
+  return buildMetadata(settings, { seo: { ...page.seo, metaTitle: "", ogTitle: "", canonical: "" }, title: `${base} (Page ${n})`, description: page.seo?.metaDescription || auto.description, path: `/blog/page/${n}` });
 }
 
 export default async function BlogPaged({ params }: Props) {

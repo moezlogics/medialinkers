@@ -11,7 +11,7 @@ import FaqList from "@/components/site/FaqList";
 import AuditCta from "@/components/sections/AuditCta";
 import { getPost, getPosts, getSettings } from "@/lib/data";
 import { isPreview } from "@/lib/preview";
-import { articleLd, breadcrumbLd, buildMetadata, customLd, faqLd } from "@/lib/seo";
+import { articleLd, breadcrumbLd, buildMetadata, canonicalUrl, customLd, faqLd, webPageLd } from "@/lib/seo";
 import { withToc } from "@/lib/toc";
 import { absUrl, formatDate } from "@/lib/utils";
 
@@ -29,12 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata(settings, {
     seo: post.seo,
     title: post.title,
-    description: post.excerpt,
+    description: post.excerpt || post.content,
     path: `/blog/${post.slug}`,
     image: post.coverImage,
     type: "article",
     publishedTime: post.publishedAt,
     modifiedTime: post.updatedAt,
+    section: post.category?.name,
+    tags: post.tags,
+    authors: [post.author?.name || post.authorName || settings.siteName],
   });
 }
 
@@ -50,7 +53,15 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={[articleLd(post, settings), breadcrumbLd(crumbs), faqLd(post.faqs || []), customLd(post.seo?.schemaJson)]} />
+      <JsonLd
+        data={[
+          webPageLd({ name: post.seo?.metaTitle || post.title, description: post.seo?.metaDescription || post.excerpt, path, image: post.coverImage, datePublished: post.publishedAt, dateModified: post.updatedAt || post.publishedAt, breadcrumb: true, mainEntity: `${canonicalUrl(path)}#article` }),
+          articleLd(post, settings),
+          breadcrumbLd(crumbs, path),
+          faqLd(post.faqs || [], path),
+          customLd(post.seo?.schemaJson),
+        ]}
+      />
       <article>
         <header className="relative overflow-hidden">
           <div className="container-x relative max-w-5xl py-10 text-center md:py-14">

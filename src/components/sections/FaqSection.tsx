@@ -12,7 +12,8 @@ export default function FaqSection({ data, ctx }: SectionProps) {
   if (!items.length) return null;
   const H = ctx.headingAs;
   return (
-    <section className="section">
+    <section className="relative isolate section">
+      {ctx.decor}
       <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           {data.eyebrow && <p className="eyebrow mb-3 text-muted">{data.eyebrow}</p>}

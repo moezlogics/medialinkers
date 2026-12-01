@@ -5,7 +5,8 @@ import { CheckCircle2, AlertTriangle, XCircle, Monitor, Smartphone } from "lucid
 import { CharCounter, Field, Input, Switch, Textarea } from "./ui";
 import { ImageField } from "./MediaLibrary";
 import type { Seo } from "@/lib/types";
-import { cn, plainHighlight, stripHtml } from "@/lib/utils";
+import { cn, stripHtml } from "@/lib/utils";
+import { cleanDescription, cleanTitle } from "@/lib/seo-text";
 
 type Props = {
   seo: Seo;
@@ -14,16 +15,18 @@ type Props = {
   fallbackDescription?: string;
   path: string;
   content?: string;
+  /** @deprecated titles no longer get the site name appended */
   titleTemplate?: string;
 };
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.medialinkers.pk").replace(/\/$/, "");
 
-export default function SeoPanel({ seo, onChange, fallbackTitle, fallbackDescription = "", path, content = "", titleTemplate = "%s | Media Linkers" }: Props) {
+export default function SeoPanel({ seo, onChange, fallbackTitle, fallbackDescription = "", path, content = "" }: Props) {
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const set = (k: keyof Seo, v: unknown) => onChange({ ...seo, [k]: v });
-  const title = seo.metaTitle || titleTemplate.replace("%s", plainHighlight(fallbackTitle));
-  const desc = seo.metaDescription || fallbackDescription;
+  // Same rules as the live site: no "| Site name" suffix, descriptions trimmed to ~155 characters
+  const title = cleanTitle(seo.metaTitle || fallbackTitle);
+  const desc = cleanDescription(seo.metaDescription || fallbackDescription);
   const url = SITE + path;
 
   const checks = useMemo(() => {
@@ -31,6 +34,7 @@ export default function SeoPanel({ seo, onChange, fallbackTitle, fallbackDescrip
     const text = stripHtml(content).toLowerCase();
     const words = text.split(" ").filter(Boolean).length;
     const list: { ok: "pass" | "warn" | "fail"; text: string }[] = [];
+    if (seo.metaTitle && seo.metaTitle.trim() !== title) list.push({ ok: "warn", text: "The site name / separator in your title is removed automatically" });
     list.push(title.length >= 30 && title.length <= 65 ? { ok: "pass", text: `Title length is good (${title.length})` } : { ok: "warn", text: `Title should be 30–65 characters (now ${title.length})` });
     list.push(!desc ? { ok: "fail", text: "Meta description is missing" } : desc.length >= 70 && desc.length <= 160 ? { ok: "pass", text: `Description length is good (${desc.length})` } : { ok: "warn", text: `Description should be 70–160 characters (now ${desc.length})` });
     if (kw) {
@@ -62,16 +66,16 @@ export default function SeoPanel({ seo, onChange, fallbackTitle, fallbackDescrip
         <Field label="Focus keyword" help="The main search phrase you want this page to rank for.">
           <Input value={seo.focusKeyword || ""} onChange={(e) => set("focusKeyword", e.target.value)} placeholder="e.g. seo services in pakistan" />
         </Field>
-        <Field label="Meta title" counter={<CharCounter value={seo.metaTitle || ""} min={30} max={65} />} help="Leave empty to use the page title with the site name.">
+        <Field label="Meta title" counter={<CharCounter value={seo.metaTitle || ""} min={30} max={65} />} help="Leave empty to use the page heading automatically. The site name is never added after a separator.">
           <Input value={seo.metaTitle || ""} onChange={(e) => set("metaTitle", e.target.value)} placeholder={title} />
         </Field>
-        <Field label="Meta description" counter={<CharCounter value={seo.metaDescription || ""} min={70} max={160} />}>
+        <Field label="Meta description" counter={<CharCounter value={seo.metaDescription || ""} min={70} max={160} />} help="Leave empty to use the page intro automatically.">
           <Textarea value={seo.metaDescription || ""} onChange={(e) => set("metaDescription", e.target.value)} placeholder={fallbackDescription || "A compelling summary that makes people click…"} />
         </Field>
         <Field label="Keywords (optional)" help="Comma separated. Google ignores this tag, but some other engines use it.">
           <Input value={seo.keywords || ""} onChange={(e) => set("keywords", e.target.value)} />
         </Field>
-        <Field label="Canonical URL" help="Only set this if the same content lives at another URL.">
+        <Field label="Canonical URL" help="Set automatically to this page's own URL. Only change it if the same content lives at another URL.">
           <Input value={seo.canonical || ""} onChange={(e) => set("canonical", e.target.value)} placeholder={url} />
         </Field>
         <div className="grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-2">
@@ -136,7 +140,7 @@ export default function SeoPanel({ seo, onChange, fallbackTitle, fallbackDescrip
 
         <div className="overflow-hidden rounded-xl border border-line">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={seo.ogImage || `/og?title=${encodeURIComponent(plainHighlight(seo.ogTitle || fallbackTitle))}`} alt="" className="aspect-[1200/630] w-full object-cover" />
+          <img src={seo.ogImage || `/og?title=${encodeURIComponent(cleanTitle(seo.ogTitle || title).slice(0, 90))}`} alt="" className="aspect-[1200/630] w-full object-cover" />
           <div className="bg-paper p-3">
             <p className="text-[11px] uppercase text-ink/50">{SITE.replace(/^https?:\/\//, "")}</p>
             <p className="line-clamp-1 text-sm font-semibold">{seo.ogTitle || title}</p>

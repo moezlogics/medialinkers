@@ -10,7 +10,8 @@ export default function Team({ data, ctx }: SectionProps) {
   const items: Member[] = (data.items || []).filter((m: Member) => m.name);
   if (!items.length) return null;
   return (
-    <section className="section">
+    <section className="relative isolate section">
+      {ctx.decor}
       <div className="container-x">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} as={ctx.headingAs} />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 md:gap-4">

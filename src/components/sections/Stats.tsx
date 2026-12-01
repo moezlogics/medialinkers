@@ -11,7 +11,8 @@ export default function Stats({ data, ctx }: SectionProps) {
   if (!items.length) return null;
   const dark = data.variant !== "light";
   return (
-    <section className={cn("section relative overflow-hidden", dark && "grain bg-ink text-white")}>
+    <section className={cn("section relative isolate overflow-hidden", dark && "grain bg-ink text-white")}>
+      {ctx.decor}
       {dark && <div className="pointer-events-none absolute -left-40 top-0 size-[500px] rounded-full bg-accent/25 blur-[140px]" aria-hidden="true" />}
       <div className="container-x relative">
         <SectionHeading eyebrow={data.eyebrow} title={data.title} text={data.text} dark={dark} as={ctx.headingAs} />

@@ -41,7 +41,8 @@ export default async function Work({ data, ctx }: SectionProps) {
   if (!projects.length) {
     if (!grid) return null;
     return (
-      <section className="section">
+      <section className="relative isolate section">
+        {ctx.decor}
         <div className="container-x">
           <div className="rounded-[2rem] border border-dashed border-ink/20 bg-white p-10 text-center">
             <Briefcase className="mx-auto size-10 text-accent" />
@@ -61,7 +62,8 @@ export default async function Work({ data, ctx }: SectionProps) {
 
   if (!grid) {
     return (
-      <section className="section">
+      <section className="relative isolate section">
+        {ctx.decor}
         <div className="container-x">
           {heading}
           <CaseStudyShowcase projects={projects} services={ctx.services} />
@@ -90,7 +92,8 @@ export default async function Work({ data, ctx }: SectionProps) {
     .map((s) => ({ value: s._id, label: s.shortTitle || s.title }));
 
   return (
-    <section className="section">
+    <section className="relative isolate section">
+      {ctx.decor}
       <div className="container-x">
         {heading}
         <CaseStudyFilter filters={filters} regions={regions} items={items} />

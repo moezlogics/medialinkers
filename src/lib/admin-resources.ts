@@ -151,6 +151,11 @@ export const RESOURCES: Record<string, Resource> = {
     search: ["name", "company", "quote"],
     sort: { order: 1, createdAt: -1 },
     filters: ["status"],
+    prepare: (b) => {
+      if (b.sourceUrl && !/^https?:\/\//i.test(String(b.sourceUrl).trim())) throw new Error("Review link must start with http:// or https://");
+      if (typeof b.quote === "string") b.quote = b.quote.trim();
+      return b;
+    },
   },
   leads: {
     model: Lead,

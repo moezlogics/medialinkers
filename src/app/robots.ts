@@ -19,6 +19,5 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     // The admin path is protected and sends noindex headers; it is intentionally not listed here.
     rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", ...extra] }],
     sitemap: absUrl("/sitemap.xml"),
-    host: absUrl("/"),
   };
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceTitle } from "@/lib/seo-text";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -215,7 +216,7 @@ export default function ServiceEditor({ initial, titleTemplate }: { initial: Ser
           <SeoPanel
             seo={s.seo || {}}
             onChange={(v) => set("seo", v)}
-            fallbackTitle={s.title}
+            fallbackTitle={serviceTitle(s.title, s.heroTitle)}
             fallbackDescription={s.excerpt}
             path={publicPath}
             content={[s.heroText, s.content, ...s.features.map((f) => `${f.title} ${f.text}`), ...s.faqs.map((f) => `${f.q} ${f.a}`)].join(" ")}

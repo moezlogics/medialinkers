@@ -4,7 +4,7 @@ import Highlight from "@/components/site/Highlight";
 import ContactForm from "@/components/site/ContactForm";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { Icon } from "@/lib/icons";
-import Scene3D from "@/components/three/Scene3D";
+import PixelShapes from "@/components/shapes/PixelShapes";
 import { whatsappLink } from "@/lib/utils";
 import type { SectionProps } from "./types";
 
@@ -19,8 +19,8 @@ export default function Contact({ data, ctx }: SectionProps) {
   ].filter(Boolean) as { icon: typeof Phone; label: string; value: string; href?: string }[];
 
   return (
-    <section className="relative overflow-hidden">
-      <Scene3D variant="corner" theme="contact" />
+    <section className="relative isolate overflow-hidden">
+      <PixelShapes variant="corner" theme="contact" />
       <div className="container-x relative grid gap-8 py-10 md:py-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
         <div className="anim-rise">
           {H === "h1" && <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: ctx.page?.title || "Contact", path: ctx.path }]} />}

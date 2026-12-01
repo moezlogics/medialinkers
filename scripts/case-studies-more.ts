@@ -911,7 +911,7 @@ export const MORE_CASE_STUDIES: CaseStudySeed[] = [
     ],
     cover: "khanbaba-site-desktop.webp",
     seo: {
-      metaTitle: "Khan Baba E-commerce Website Case Study | Media Linkers",
+      metaTitle: "Khan Baba E-commerce Website Design and Development Case Study",
       metaDescription: "How Media Linkers designed and built khanbaba.pk: a fast, mobile-first dry fruit store with weight variants, deals and cash on delivery.",
     },
   },
@@ -951,7 +951,7 @@ export const MORE_CASE_STUDIES: CaseStudySeed[] = [
     ],
     cover: "misali-site-desktop.webp",
     seo: {
-      metaTitle: "Misali Foods E-commerce Website Case Study | Media Linkers",
+      metaTitle: "Misali Foods E-commerce Website Design and Development Case Study",
       metaDescription: "How Media Linkers designed and built misalifoods.com: a bilingual WooCommerce store for homemade achar with bundles, tracking and COD.",
     },
   },

@@ -1,5 +1,6 @@
 "use client";
 
+import { pageAutoMeta } from "@/lib/seo";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -105,7 +106,7 @@ export default function PageEditor({ initial, titleTemplate }: { initial: PageDo
 
       {tab === "seo" && (
         <Card>
-          <SeoPanel seo={page.seo || {}} onChange={(seo) => set("seo", seo)} fallbackTitle={page.title} fallbackDescription={firstText} path={path} content={content} titleTemplate={titleTemplate} />
+          <SeoPanel seo={page.seo || {}} onChange={(seo) => set("seo", seo)} fallbackTitle={page.slug === "home" ? page.title : pageAutoMeta(page as PageDoc).title} fallbackDescription={pageAutoMeta(page as PageDoc).description || firstText} path={path} content={content} titleTemplate={titleTemplate} />
         </Card>
       )}
 

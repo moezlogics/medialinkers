@@ -89,6 +89,7 @@ export type ServiceDoc = {
   status: "published" | "draft";
   seo: Seo;
   updatedAt?: string;
+  createdAt?: string;
 };
 
 export type CategoryDoc = { _id: string; name: string; slug: string; description?: string; seo?: Seo; updatedAt?: string };
@@ -164,6 +165,10 @@ export type TestimonialDoc = {
   quote: string;
   rating?: number;
   avatar?: string;
+  source?: string;
+  sourceUrl?: string;
+  reviewDate?: string;
+  service?: string;
 };
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };

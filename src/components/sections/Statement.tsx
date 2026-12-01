@@ -4,12 +4,13 @@ import { CountUp } from "@/components/site/motion";
 import type { SectionProps } from "./types";
 
 
-export default function Statement({ data }: Omit<SectionProps, "ctx">) {
+export default function Statement({ data, decor }: Omit<SectionProps, "ctx"> & { decor?: React.ReactNode }) {
   const words = String(data.text || "").split(/\s+/).filter(Boolean);
   const stats: { value: string; label: string }[] = data.stats || [];
   if (!words.length) return null;
   return (
-    <section className="section">
+    <section className="relative isolate section">
+      {decor}
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
           <div>{data.eyebrow && <p className="eyebrow text-muted lg:sticky lg:top-28">{data.eyebrow}</p>}</div>

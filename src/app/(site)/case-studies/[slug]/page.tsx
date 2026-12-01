@@ -11,13 +11,13 @@ import TrendChart from "@/components/case-studies/TrendChart";
 import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
 import { BrowserFrame, PhoneFrame, domainOf } from "@/components/case-studies/Frames";
 import Cta from "@/components/sections/Cta";
-import Scene3D from "@/components/three/Scene3D";
+import PixelShapes from "@/components/shapes/PixelShapes";
 import { getProject, getProjects, getServices, getSettings } from "@/lib/data";
 import { accentFor, clientName, projectServices, projectTags, serviceLinks } from "@/lib/case-studies";
 import { Icon } from "@/lib/icons";
 import { isPreview } from "@/lib/preview";
 import { sectionDefaults } from "@/lib/sections";
-import { breadcrumbLd, buildMetadata, caseStudyLd, customLd, webPageLd } from "@/lib/seo";
+import { breadcrumbLd, buildMetadata, canonicalUrl, caseStudyLd, customLd, webPageLd } from "@/lib/seo";
 
 export const revalidate = 3600;
 export async function generateStaticParams() {
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [p, settings] = await Promise.all([getProject(slug, await isPreview()), getSettings()]);
   if (!p) return { title: "Not found", robots: { index: false } };
-  return buildMetadata(settings, { seo: p.seo, title: `${p.title} — Case Study`, description: p.excerpt, path: `/case-studies/${p.slug}`, image: p.coverImage || p.proofs?.[0]?.image, type: "article", modifiedTime: p.updatedAt });
+  return buildMetadata(settings, { seo: p.seo, title: p.title, description: p.excerpt, path: `/case-studies/${p.slug}`, image: p.coverImage || p.proofs?.[0]?.image, type: "article", publishedTime: p.createdAt, modifiedTime: p.updatedAt, section: "Case study", tags: [p.industry, p.location].filter(Boolean) as string[] });
 }
 
 /** "4.91K" → 4910, "1.2M" → 1200000, "13.7" → 13.7 */
@@ -71,11 +71,11 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={[webPageLd({ name: p.title, description: p.excerpt, path, dateModified: p.updatedAt }), caseStudyLd(p, tags), breadcrumbLd(crumbs), customLd(p.seo?.schemaJson)]} />
+      <JsonLd data={[webPageLd({ name: p.seo?.metaTitle || p.title, description: p.seo?.metaDescription || p.excerpt, path, image: p.coverImage || p.proofs?.[0]?.image, datePublished: p.createdAt, dateModified: p.updatedAt, breadcrumb: true, mainEntity: `${canonicalUrl(path)}#article` }), caseStudyLd(p, tags), breadcrumbLd(crumbs, path), customLd(p.seo?.schemaJson)]} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <Scene3D variant="corner" theme="work" />
+      <section className="relative isolate overflow-hidden">
+        <PixelShapes variant="corner" theme="work" />
         <div className="container-x relative grid gap-8 py-10 md:py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12">
           <div className="anim-rise">
             <Breadcrumbs items={crumbs} />

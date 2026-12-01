@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowUpRight, Check, CornerLeftUp } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs";
-import Scene3D from "@/components/three/Scene3D";
-import { themeForService } from "@/components/three/layouts";
+import PixelShapes from "@/components/shapes/PixelShapes";
+import { themeForService } from "@/components/shapes/themes";
 import Highlight from "./Highlight";
 import JsonLd from "./JsonLd";
 import SectionHeading from "./SectionHeading";
@@ -19,7 +19,8 @@ import Stats from "@/components/sections/Stats";
 import { CaseStudyShowcase } from "@/components/sections/Work";
 import { getProjectsForService } from "@/lib/data";
 import { Icon } from "@/lib/icons";
-import { breadcrumbLd, customLd, faqLd, serviceLd, webPageLd } from "@/lib/seo";
+import { breadcrumbLd, canonicalUrl, customLd, faqLd, itemListLd, serviceLd, webPageLd } from "@/lib/seo";
+import { serviceTitle } from "@/lib/seo-text";
 import type { ServiceChild, ServiceDoc, SiteSettings } from "@/lib/types";
 import { serviceUrl } from "@/lib/utils";
 
@@ -63,6 +64,7 @@ export default async function ServiceView({ service: s, parent = null, services,
     { name: short, path },
   ];
   const ctx = { settings, services, path, headingAs: "h2" as const };
+  const theme = themeForService(s.slug, parent?.slug);
 
   const children = s.children || [];
   const siblings = parent ? (parent.children || []).filter((c) => c.slug !== s.slug) : [];
@@ -87,10 +89,11 @@ export default async function ServiceView({ service: s, parent = null, services,
     <>
       <JsonLd
         data={[
-          webPageLd({ name: s.seo?.metaTitle || s.title, description: s.seo?.metaDescription || s.excerpt, path, dateModified: s.updatedAt }),
+          webPageLd({ name: s.seo?.metaTitle || serviceTitle(s.title, s.heroTitle), description: s.seo?.metaDescription || s.excerpt, path, image: s.image, datePublished: s.createdAt, dateModified: s.updatedAt, breadcrumb: true, mainEntity: `${canonicalUrl(path)}#service` }),
           serviceLd(s, settings, { path, parent }),
-          breadcrumbLd(crumbs),
-          faqLd(s.faqs || []),
+          breadcrumbLd(crumbs, path),
+          faqLd(s.faqs || [], path),
+          children.length ? itemListLd(children.map((c) => ({ name: c.title, path: `${path}/${c.slug}` })), path, `${short} services`) : null,
           customLd(s.seo?.schemaJson),
         ]}
       />
@@ -119,7 +122,7 @@ export default async function ServiceView({ service: s, parent = null, services,
           </div>
 
           <div className="relative mx-auto aspect-square w-full max-w-[420px]">
-            <div className="absolute -inset-[8%]"><Scene3D variant="orbit" theme={themeForService(s.slug, parent?.slug)} /></div>
+            <div className="absolute -inset-[8%] isolate"><PixelShapes variant="orbit" theme={theme} /></div>
             <div className="absolute inset-[33%] grid place-items-center rounded-full bg-ink text-white shadow-[0_30px_80px_-20px_var(--accent)]">
               <Icon name={s.icon} className="size-1/2" />
             </div>
@@ -139,7 +142,8 @@ export default async function ServiceView({ service: s, parent = null, services,
 
       {/* Why */}
       {(s.whyTitle || s.content) && (
-        <section className="section bg-white">
+        <section className="relative isolate section bg-white">
+          <PixelShapes theme={theme} seed={1} />
           <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
             <Reveal>
               <p className="eyebrow mb-3 text-muted">Why it matters</p>
@@ -154,7 +158,8 @@ export default async function ServiceView({ service: s, parent = null, services,
 
       {/* Sub-service pages */}
       {children.length > 0 && (
-        <section className="section" id="services">
+        <section className="relative isolate section" id="services">
+          <PixelShapes theme={theme} seed={2} />
           <div className="container-x">
             <SectionHeading eyebrow={`${short} services`} title={s.featuresTitle || `Explore our ${short} *services*`} text="Every service has its own dedicated team and playbook. Pick one to see how we do it." />
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
@@ -166,7 +171,8 @@ export default async function ServiceView({ service: s, parent = null, services,
 
       {/* What's included */}
       {features.length > 0 && (
-        <section className={children.length ? "section !pt-0" : "section"}>
+        <section className={children.length ? "relative isolate section !pt-0" : "relative isolate section"}>
+          <PixelShapes theme={theme} seed={9} />
           <div className="container-x">
             {children.length ? (
               <SectionHeading eyebrow="And more" title="Also *included*" />
@@ -181,7 +187,8 @@ export default async function ServiceView({ service: s, parent = null, services,
       {process.length > 0 && <Process data={{ eyebrow: "How we work", title: "From vision to *results*", steps: process }} />}
 
       {work.items.length > 0 && (
-        <section className="section">
+        <section className="relative isolate section">
+          <PixelShapes theme={theme} seed={3} />
           <div className="container-x">
             <SectionHeading
               eyebrow={work.matched ? `${parentShort || short} case studies` : "Case studies"}
@@ -208,7 +215,8 @@ export default async function ServiceView({ service: s, parent = null, services,
       />
 
       {packages.length > 0 && (
-        <section className="section" id="packages">
+        <section className="relative isolate section" id="packages">
+          <PixelShapes theme={theme} seed={4} />
           <div className="container-x">
             <SectionHeading eyebrow="Pricing" title={packagesTitle} align="center" />
             <PackageGrid packages={packages} serviceTitle={packagesOwner.title} />
@@ -217,7 +225,8 @@ export default async function ServiceView({ service: s, parent = null, services,
       )}
 
       {s.faqs?.length > 0 && (
-        <section className="section">
+        <section className="relative isolate section">
+          <PixelShapes theme={theme} seed={5} />
           <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
             <Reveal>
               <p className="eyebrow mb-3 text-muted">FAQs</p>
@@ -229,7 +238,8 @@ export default async function ServiceView({ service: s, parent = null, services,
       )}
 
       {/* Consultation form */}
-      <section className="section scroll-mt-24 bg-ink text-white" id="consultation">
+      <section className="relative isolate section scroll-mt-24 bg-ink text-white" id="consultation">
+        <PixelShapes theme={theme} seed={6} dark />
         <div className="container-x grid items-start gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div>
             <p className="eyebrow mb-3 text-white/60">Free consultation</p>
@@ -251,7 +261,8 @@ export default async function ServiceView({ service: s, parent = null, services,
 
       {/* More from the same family (sub-service) */}
       {parent && (
-        <section className="section">
+        <section className="relative isolate section">
+          <PixelShapes theme={theme} seed={7} />
           <div className="container-x">
             <SectionHeading
               eyebrow="Explore more"
@@ -277,7 +288,8 @@ export default async function ServiceView({ service: s, parent = null, services,
       )}
 
       {related.length > 0 && (
-        <section className="section">
+        <section className="relative isolate section">
+          <PixelShapes theme={theme} seed={8} />
           <div className="container-x">
             <SectionHeading eyebrow="Explore more" title="Related *services*" />
             <div className="grid gap-3 md:grid-cols-3">

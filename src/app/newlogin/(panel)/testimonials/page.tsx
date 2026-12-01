@@ -10,8 +10,8 @@ export default function TestimonialsPage() {
       resource="testimonials"
       title="Testimonials"
       singular="testimonial"
-      description="Client reviews shown in every Testimonials section across the site."
-      defaults={{ name: "", role: "", company: "", location: "", quote: "", rating: "5", avatar: "", order: 0, status: "published" }}
+      description="Real client reviews shown in the Reviews sections. Each review appears once; add the source and link (e.g. the Google review) so visitors can verify it."
+      defaults={{ name: "", role: "", company: "", location: "", quote: "", rating: "5", avatar: "", source: "", sourceUrl: "", reviewDate: "", service: "", order: 0, status: "published" }}
       load={(t) => ({ ...t, rating: String(t.rating || 5) })}
       prepare={(t) => ({ ...t, rating: Number(t.rating) || 5 })}
       filters={[{ key: "status", label: "Statuses", options: [{ value: "published", label: "Published" }, { value: "draft", label: "Hidden" }] }]}
@@ -21,7 +21,11 @@ export default function TestimonialsPage() {
         { name: "role", label: "Role / title", type: "text" },
         { name: "location", label: "City", type: "text" },
         { name: "quote", label: "Review", type: "textarea" },
-        { name: "rating", label: "Stars", type: "select", options: ["5", "4", "3"].map((v) => ({ value: v, label: `${v} stars` })) },
+        { name: "rating", label: "Stars", type: "select", options: ["5", "4", "3", "2", "1"].map((v) => ({ value: v, label: `${v} stars` })) },
+        { name: "source", label: "Left on", type: "select", options: [{ value: "", label: "Not shown" }, ...["Google", "Facebook", "Clutch", "Trustpilot", "LinkedIn", "Fiverr", "Upwork", "Email", "WhatsApp"].map((v) => ({ value: v, label: v }))] },
+        { name: "sourceUrl", label: "Link to the review (optional)", type: "url" },
+        { name: "reviewDate", label: "Date (e.g. March 2026)", type: "text" },
+        { name: "service", label: "Service used (e.g. Local SEO)", type: "text" },
         { name: "status", label: "Status", type: "select", options: [{ value: "published", label: "Published" }, { value: "draft", label: "Hidden" }] },
         { name: "order", label: "Order", type: "number" },
         { name: "avatar", label: "Photo (optional)", type: "image" },

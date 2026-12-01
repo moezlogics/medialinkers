@@ -8,6 +8,8 @@ export type SectionCtx = {
   headingAs: "h1" | "h2";
   blogPage?: number;
   blogCategory?: string;
+  /** Decorative shapes for this section (set by SectionRenderer) */
+  decor?: React.ReactNode;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

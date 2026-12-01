@@ -63,8 +63,8 @@ export const defaultSettings: SiteSettings = {
     newsletterText: "SEO, ads and social media insights that actually move numbers. No spam.",
   },
   seo: {
-    titleTemplate: "%s | Media Linkers",
-    defaultTitle: "Media Linkers — Best Digital Marketing Agency in Pakistan",
+    titleTemplate: "%s",
+    defaultTitle: "Best Digital Marketing Agency in Pakistan for Business Growth",
     defaultDescription:
       "Media Linkers is Pakistan's No. 1 digital marketing agency with 17+ years of experience in SEO, content marketing, social media, PPC and web development.",
     keywords: "digital marketing agency pakistan, seo services pakistan, social media marketing, ppc advertising, web design pakistan",
