@@ -14,7 +14,9 @@ import { Category, Media, Page, Post, Project, Redirect, Service, Setting, Testi
 import { sectionDefaults } from "../src/lib/sections";
 import { defaultSettings } from "../src/lib/settings-defaults";
 import { SUB_SERVICES } from "./sub-services";
-import { importCaseStudies } from "./import-case-studies";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { importCaseStudies, uploadLocal } from "./import-case-studies";
 
 const RESET = process.argv.includes("--reset");
 let n = 0;
@@ -62,33 +64,6 @@ const GENERAL_FAQS = [
   ...SEO_FAQS.slice(1, 2),
 ];
 
-async function uploadRemote(name: string, url: string) {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
-    if (!res.ok) return "";
-    let buf: Buffer = Buffer.from(await res.arrayBuffer());
-    let mime = res.headers.get("content-type") || "image/png";
-    let ext = "png";
-    let width = 0, height = 0;
-    if (mime.includes("gif")) {
-      ext = "gif";
-    } else {
-      const out = await sharp(buf).webp({ quality: 88 }).toBuffer({ resolveWithObject: true });
-      buf = out.data; width = out.info.width; height = out.info.height; mime = "image/webp"; ext = "webp";
-    }
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const filename = `${Date.now().toString(36)}-${slug}.${ext}`;
-    const bucket = new mongoose.mongo.GridFSBucket(mongoose.connection.db!, { bucketName: "media" });
-    const fileId = await new Promise<unknown>((resolve, reject) => {
-      const up = bucket.openUploadStream(filename, { metadata: { mime } });
-      Readable.from(buf).pipe(up).on("error", reject).on("finish", () => resolve(up.id));
-    });
-    await Media.create({ fileId, filename, originalName: url.split("/").pop(), url: `/media/${filename}`, mime, size: buf.length, width, height, alt: `${name} logo` });
-    return `/media/${filename}`;
-  } catch {
-    return "";
-  }
-}
 
 async function main() {
   const uri = process.env.MONGODB_URI;
@@ -465,9 +440,14 @@ async function main() {
 
   /* ---------- Pages ---------- */
   if (!(await Page.exists({}))) {
-    console.log("Importing client logos from medialinkers.pk …");
+    // Client logos ship with the repo (scripts/case-study-images/clients)
     const logos = [];
-    for (const [name, url] of CLIENTS) logos.push({ name, logo: await uploadRemote(name, url), url: "" });
+    for (const [name] of CLIENTS) {
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const file = ["webp", "gif", "png", "jpg"].map((e) => `clients/${slug}.${e}`).find((f) => existsSync(path.join(process.cwd(), "scripts", "case-study-images", f)));
+      const m = file ? await uploadLocal(file, `${name} logo`) : null;
+      logos.push({ name, logo: m?.url || "", url: "" });
+    }
 
     const ctaDefault = sec("cta");
     const pages = [

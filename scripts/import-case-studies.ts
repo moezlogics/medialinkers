@@ -10,7 +10,8 @@ import { CASE_STUDIES } from "./case-studies";
 const DIRS = [path.resolve(process.cwd(), "scripts", "case-study-images"), path.resolve(process.cwd(), "..", "case studies")];
 
 /** Stores a local screenshot in the media library (WebP) once; returns url + size. */
-async function uploadLocal(file: string, alt: string) {
+/** Uploads an image from scripts/case-study-images (path relative to it) once; later calls reuse it. */
+export async function uploadLocal(file: string, alt: string) {
   const existing = await Media.findOne({ originalName: file }).lean<{ url: string; width: number; height: number }>();
   if (existing) return existing;
   const full = DIRS.map((d) => path.join(d, file)).find((f) => existsSync(f));

@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
 type Item = {
   /** Shape slot in the theme (or a fixed shape) */
   s?: number | ShapeName;
-  kind?: "outline" | "dots";
+  kind?: "outline" | "dots" | "sculpture";
+  /** Which little scene of solids, for kind "sculpture" */
+  scene?: Scene;
   /** Desktop centre, % of the section */
   x: number;
   y: number;
@@ -18,31 +20,98 @@ type Item = {
   depth?: number;
 };
 
-/** Small accents for ordinary sections, in the margins; `seed` picks one so neighbouring sections differ. */
+type Scene = "balance" | "stack" | "ringToss" | "orbit" | "lean";
+
+/**
+ * Small accents for ordinary sections, in the margins; `seed` picks one so neighbouring
+ * sections differ. Each has a little "sculpture" of solids that plays on its own
+ * (a ball balancing on a pedestal, a ring tossed over a cone…) plus a single solid.
+ */
 const SECTION_LAYOUTS: Item[][] = [
   [
-    { s: 0, x: 98, y: 16, size: 104, m: [104, 6, 54], depth: 50 },
-    { kind: "outline", x: 2, y: 80, size: 72 },
-    { kind: "dots", x: 5.5, y: 70, size: 62 },
+    { kind: "sculpture", scene: "balance", x: 95.6, y: 15, size: 122, depth: 40 },
+    { s: 0, x: 3, y: 74, size: 64, m: [104, 6, 54], depth: 70 },
+    { kind: "dots", x: 6, y: 62, size: 60 },
   ],
   [
-    { s: 1, x: 1.5, y: 30, size: 112, m: [-4, 6, 56], depth: 50 },
-    { s: 6, x: 97.5, y: 76, size: 58, depth: 70 },
+    { kind: "sculpture", scene: "ringToss", x: 4.4, y: 18, size: 122, depth: 40 },
+    { s: 1, x: 97.5, y: 76, size: 62, m: [-4, 6, 52], depth: 70 },
   ],
   [
-    { s: 2, x: 97, y: 26, size: 128, r: -30, m: [104, 6, 60], depth: 50 },
-    { s: 3, x: 3, y: 76, size: 66, depth: 70 },
-    { kind: "dots", x: 95, y: 78, size: 64 },
+    { kind: "sculpture", scene: "stack", x: 95.6, y: 16, size: 122, depth: 40 },
+    { s: 2, x: 3, y: 74, size: 72, r: -20, m: [104, 6, 56], depth: 70 },
+    { kind: "outline", x: 96, y: 78, size: 70 },
   ],
   [
-    { s: 4, x: 2, y: 18, size: 100, m: [-5, 6, 54], depth: 50 },
-    { kind: "outline", x: 98, y: 72, size: 80 },
+    { kind: "sculpture", scene: "orbit", x: 4.4, y: 16, size: 122, depth: 40 },
+    { s: 4, x: 97, y: 74, size: 70, m: [-5, 6, 52], depth: 70 },
+    { kind: "dots", x: 94, y: 78, size: 60 },
   ],
   [
-    { s: 5, x: 98, y: 76, size: 100, m: [105, 92, 56], depth: 50 },
-    { s: 6, x: 3, y: 22, size: 60, depth: 70 },
+    { kind: "sculpture", scene: "lean", x: 95.6, y: 17, size: 122, depth: 40 },
+    { s: 5, x: 3, y: 76, size: 70, m: [105, 92, 54], depth: 70 },
   ],
 ];
+
+/** One little scene of solids; the moving parts are animated in CSS (globals.css, .pxa-*). */
+function Sculpture({ scene }: { scene: Scene }) {
+  const part = (shape: ShapeName, x: number, y: number, s: number, cls?: string, rot = 0) => (
+    <g className={cls}>
+      <use href={`#px3-${shape}`} transform={`translate(${x} ${y}) scale(${s})${rot ? ` rotate(${rot} 50 50)` : ""}`} />
+    </g>
+  );
+  const shadow = (cx: number, cy: number, rx: number, cls?: string) => <ellipse className={cls} cx={cx} cy={cy} rx={rx} ry={rx * 0.22} fill="#0b0b0f" fillOpacity="0.1" />;
+  switch (scene) {
+    case "balance":
+      // A ball gently bouncing on top of a pedestal
+      return (
+        <>
+          {shadow(50, 96, 26)}
+          {part("cylinder", 24, 44, 0.52)}
+          {shadow(50, 59, 12, "pxa-shadow")}
+          {part("sphere", 33, 18, 0.34, "pxa-bob")}
+        </>
+      );
+    case "stack":
+      // Two cubes stacked, the top one wobbling, a small ball resting beside them
+      return (
+        <>
+          {shadow(48, 96, 30)}
+          {part("cube", 16, 46, 0.56)}
+          {part("cube", 30, 16, 0.38, "pxa-wobble")}
+          {part("sphere", 72, 78, 0.2)}
+        </>
+      );
+    case "ringToss":
+      // A ring floating up and down around a cone
+      return (
+        <>
+          {shadow(50, 96, 28)}
+          {part("cone", 20, 30, 0.6)}
+          {part("torus", 22, 52, 0.56, "pxa-ring")}
+        </>
+      );
+    case "orbit":
+      // A small ball circling a bigger one
+      return (
+        <>
+          <ellipse cx="50" cy="52" rx="44" ry="13" fill="none" stroke="#9ea3ac" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="2 3" transform="rotate(-14 50 52)" />
+          {part("sphere", 26, 28, 0.48)}
+          {part("sphere", 44, 46, 0.14, "pxa-orbit")}
+        </>
+      );
+    case "lean":
+    default:
+      // A capsule leaning against a cube, swaying a little
+      return (
+        <>
+          {shadow(52, 96, 32)}
+          {part("cube", 40, 46, 0.5)}
+          {part("capsule", 2, 34, 0.6, "pxa-lean", 28)}
+        </>
+      );
+  }
+}
 
 const px = (n: number) => `${n}px`;
 /** Desktop size: true size at 1440px, scales with the screen, never below 60%. */
@@ -91,10 +160,12 @@ export default function PixelShapes({
         } as React.CSSProperties;
         return (
           <div key={i} className={cn("px-item", !it.m && "max-md:hidden")} style={style}>
-            <div className={cn("px-float", it.kind === "outline" && "px-slow")} style={motion}>
+            <div className={cn("px-float", (it.kind === "outline" || it.kind === "sculpture") && "px-slow")} style={motion}>
               <svg viewBox="0 0 100 100" className={cn("px-svg", it.kind && "px-flat")}>
                 {it.kind === "dots" ? (
                   <use href="#px-dots" className={dark ? "fill-white/25" : "fill-ink/20"} />
+                ) : it.kind === "sculpture" ? (
+                  <Sculpture scene={it.scene || "balance"} />
                 ) : it.kind === "outline" ? (
                   <circle cx="50" cy="50" r="46" fill="none" stroke={dark ? "#d9dce1" : "#9ea3ac"} strokeOpacity={dark ? 0.5 : 0.7} strokeWidth={Math.max(1.4, 240 / it.size)} />
                 ) : (

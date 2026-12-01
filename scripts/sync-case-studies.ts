@@ -8,7 +8,9 @@ import { config } from "dotenv";
 // Reads .env.local first, then .env (whichever the server uses)
 config({ path: [".env.local", ".env"], quiet: true });
 import mongoose from "mongoose";
-import { importCaseStudies } from "./import-case-studies";
+import { existsSync, readdirSync } from "fs";
+import path from "path";
+import { importCaseStudies, uploadLocal } from "./import-case-studies";
 import { Media, Page, Post, Project, Service } from "../src/lib/models";
 import { NEW_PAGE_TITLES, RETITLED } from "./seo-titles";
 
@@ -57,6 +59,41 @@ async function applyTitleFixes() {
   if (n) console.log(`  ↻ meta titles updated: ${n}`);
 }
 
+/**
+ * Client logos ("Trusted by our clients"). They used to be downloaded from the old
+ * WordPress site, which no longer exists, so on the live server they were missing.
+ * Logos now ship in scripts/case-study-images/clients and fill any logo that is empty
+ * or points to a file that isn't in the media library. Logos chosen in the admin stay.
+ */
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+async function fillClientLogos() {
+  const dir = path.join(process.cwd(), "scripts", "case-study-images", "clients");
+  if (!existsSync(dir)) return;
+  const files = readdirSync(dir);
+  const pages: any[] = await Page.find({ "sections.type": "logos" }, "slug sections").lean(); // eslint-disable-line @typescript-eslint/no-explicit-any
+  let n = 0;
+  for (const page of pages) {
+    let changed = false;
+    for (const sec of page.sections) {
+      if (sec.type !== "logos") continue;
+      for (const item of sec.data?.items || []) {
+        if (!item?.name) continue;
+        if (item.logo && (await Media.exists({ url: item.logo }))) continue;
+        const file = files.find((f) => f.replace(/\.[^.]+$/, "") === slugify(item.name));
+        if (!file) continue;
+        const m = await uploadLocal(`clients/${file}`, `${item.name} logo`);
+        if (m) {
+          item.logo = m.url;
+          changed = true;
+          n++;
+        }
+      }
+    }
+    if (changed) await Page.updateOne({ _id: page._id }, { $set: { sections: page.sections } });
+  }
+  if (n) console.log(`  + client logos added: ${n}`);
+}
+
 async function main() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI missing — add it to .env or .env.local");
@@ -64,6 +101,7 @@ async function main() {
   await applyRenames();
   await applyTitleFixes();
   await importCaseStudies();
+  await fillClientLogos();
   // Refresh the totals on /case-studies only while they still show the first-launch numbers
   const res = await Page.updateOne(
     { slug: "case-studies", sections: { $elemMatch: { type: "stats", "data.items.0.value": "84K+" } } },
