@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { FRAG, MAX_SHAPES, VERT } from "./shapes-shader";
-import { computeShapes, layoutFor, type SceneTheme, type SceneVariant } from "./layouts";
+import { computeShapes, layoutFor, posterItems, type SceneTheme, type SceneVariant } from "./layouts";
 
 export type { SceneTheme, SceneVariant };
 
@@ -11,11 +11,13 @@ type Nav = Navigator & { connection?: { saveData?: boolean }; deviceMemory?: num
 type IdleWindow = Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
 
 /**
- * Decorative 3D background: a few pearl/silver shapes that float, slowly turn and morph.
+ * Decorative 3D background: a few pearl/silver solids (sphere, cube, cone…) that float,
+ * slowly turn and morph into each other.
  *
  * Built to never slow the page down:
  * - nothing happens until the section is close to the viewport (no WebGL, no shader compile)
- * - setup waits for an idle moment and compiles the shader in the background where supported
+ * - the hero sets up on the next frame (others in a short idle moment); the small shader
+ *   compiles in the background where supported
  * - pauses off screen and in background tabs, lowers resolution on slow devices
  * - one still frame for reduced-motion / data-saver users
  */
@@ -121,7 +123,8 @@ export default function Scene3D({ variant = "hero", theme = "default", className
       if (finePointer && !still) window.addEventListener("pointermove", onMove, { passive: true });
 
       let last = performance.now();
-      let time = Math.random() * 100;
+      // Start at 0 so the first frame matches the SVG poster drawn with the HTML
+      let time = 0;
       let frames = 0;
       let slow = 0;
       let first = true;
@@ -213,8 +216,10 @@ export default function Scene3D({ variant = "hero", theme = "default", className
       if (started) return start();
       if (queued) return;
       queued = true;
-      if (w.requestIdleCallback) idle = w.requestIdleCallback(setup, { timeout: 1200 });
-      else idle = window.setTimeout(setup, 200);
+      // The hero starts on the next frame; sections lower down wait for a short idle moment
+      if (variant === "hero" || variant === "page") idle = window.setTimeout(setup, 0);
+      else if (w.requestIdleCallback) idle = w.requestIdleCallback(setup, { timeout: 400 });
+      else idle = window.setTimeout(setup, 100);
     };
 
     let inView = false;
@@ -224,7 +229,7 @@ export default function Scene3D({ variant = "hero", theme = "default", className
         visible = inView && !document.hidden;
         if (visible) wake();
       },
-      { rootMargin: "200px 0px" },
+      { rootMargin: "400px 0px" },
     );
     io.observe(el);
 
@@ -247,7 +252,26 @@ export default function Scene3D({ variant = "hero", theme = "default", className
 
   return (
     <div ref={wrap} aria-hidden="true" className={cn("pointer-events-none absolute inset-0", className)}>
-      <canvas ref={canvas} className={cn("absolute inset-0 size-full transition-opacity duration-1000 ease-out", ready ? "opacity-100" : "opacity-0")} />
+      {/* Instant SVG copy of the solids, shown with the HTML until the 3D version is ready */}
+      {variant !== "dark" && (
+        <div className={cn("absolute inset-0 transition-opacity duration-500", ready ? "opacity-0" : "opacity-100")}>
+          {[false, true].map((compact) => (
+            <div key={String(compact)} className={cn("absolute inset-0", compact ? "md:hidden" : "max-md:hidden")}>
+              {posterItems(variant, theme, compact).map((p, i) => (
+                <svg
+                  key={i}
+                  viewBox="0 0 100 100"
+                  className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_18px_18px_rgba(11,11,15,0.12)]"
+                  style={{ left: `${p.left}%`, top: `${p.top}%`, height: `${p.size}%` }}
+                >
+                  <use href={`#px3-${p.shape}`} />
+                </svg>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      <canvas ref={canvas} className={cn("absolute inset-0 size-full transition-opacity duration-500 ease-out", ready ? "opacity-100" : "opacity-0")} />
     </div>
   );
 }
