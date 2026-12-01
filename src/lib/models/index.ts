@@ -109,6 +109,13 @@ const ServiceSchema = new Schema<any>(
     // Long-form guide shown further down the page (H2/H3 headings), the main SEO copy
     body: { type: String, default: "" },
     bodyTitle: { type: String, default: "" },
+    // E-E-A-T: who wrote and who reviewed the guide (real people make it stronger)
+    authorName: { type: String, default: "" },
+    authorRole: { type: String, default: "" },
+    authorUrl: { type: String, default: "" },
+    reviewerName: { type: String, default: "" },
+    reviewerRole: { type: String, default: "" },
+    reviewerUrl: { type: String, default: "" },
     highlights: [String],
     featuresTitle: { type: String, default: "" },
     features: [ItemSchema],

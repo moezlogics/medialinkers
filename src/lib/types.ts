@@ -76,6 +76,12 @@ export type ServiceDoc = {
   /** Long-form guide (HTML with H2/H3) */
   body?: string;
   bodyTitle?: string;
+  authorName?: string;
+  authorRole?: string;
+  authorUrl?: string;
+  reviewerName?: string;
+  reviewerRole?: string;
+  reviewerUrl?: string;
   highlights?: string[];
   featuresTitle?: string;
   features: Item[];

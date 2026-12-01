@@ -206,7 +206,14 @@ type WebPageOpts = {
   dateModified?: string;
   breadcrumb?: boolean;
   mainEntity?: string;
+  /** E-E-A-T: named author / reviewer (a person) — the organisation is used when empty */
+  author?: { name: string; role?: string; url?: string } | null;
+  reviewer?: { name: string; role?: string; url?: string } | null;
 };
+
+function personLd(p: { name: string; role?: string; url?: string }) {
+  return { "@type": "Person", name: p.name, jobTitle: p.role || undefined, url: p.url ? absUrl(p.url) : undefined, worksFor: { "@id": ORG_ID } };
+}
 
 /** The page itself, linked to the website, organisation, breadcrumb and main entity. */
 export function webPageLd(o: WebPageOpts) {
@@ -226,6 +233,8 @@ export function webPageLd(o: WebPageOpts) {
     ...(o.dateModified ? { dateModified: o.dateModified } : {}),
     ...(o.breadcrumb ? { breadcrumb: { "@id": idOf(o.path, "breadcrumb") } } : {}),
     ...(o.mainEntity ? { mainEntity: { "@id": o.mainEntity } } : {}),
+    ...(o.author !== undefined ? { author: o.author ? personLd(o.author) : { "@id": ORG_ID } } : {}),
+    ...(o.reviewer ? { reviewedBy: personLd(o.reviewer), lastReviewed: o.dateModified } : {}),
   };
 }
 

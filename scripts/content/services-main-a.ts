@@ -59,6 +59,13 @@ export const MAIN_A: Record<string, ServiceCopy> = {
       { q: "Can you optimise my website for ChatGPT and Google AI Overviews?", a: "Yes. Our AI SEO (AEO and GEO) work structures your content, schema and brand mentions so AI assistants understand and recommend your business." },
       { q: "Will SEO work for a new website?", a: "Yes. New websites need a strong technical base, focused content and early authority. PropertyDealer.pk grew from a new domain to 64K+ organic clicks in ten months with this approach." },
     ],
+    statsTitle: "SEO results from *real* client accounts",
+    stats: [
+      { value: "850K+", label: "organic clicks delivered across our SEO case studies" },
+      { value: "90M+", label: "Google impressions earned for clients" },
+      { value: "64K+", label: "organic clicks for PropertyDealer.pk in 10 months" },
+      { value: "31×", label: "biggest organic traffic jump in a case study" },
+    ],
     ctaTitle: "Get your free *SEO audit* today",
     ctaText: "A senior SEO specialist reviews your website by hand and sends a prioritised report within 24 hours — technical issues, content gaps and quick wins.",
     seo: {

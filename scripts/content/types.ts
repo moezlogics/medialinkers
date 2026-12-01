@@ -11,5 +11,7 @@ export type ServiceCopy = {
   faqs?: Faq[];
   ctaTitle?: string;
   ctaText?: string;
+  statsTitle?: string;
+  stats?: { value: string; label: string }[];
   seo: { metaTitle: string; metaDescription: string; focusKeyword: string; keywords?: string };
 };

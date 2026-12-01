@@ -79,6 +79,10 @@ export const RESOURCES: Record<string, Resource> = {
     prepare: async (b, { existing }) => {
       ensureSlug(b, "title");
       if (typeof b.content === "string") b.content = cleanHtml(b.content);
+      if (typeof b.body === "string") b.body = cleanHtml(b.body);
+      for (const k of ["authorUrl", "reviewerUrl"]) {
+        if (b[k] && !/^(https?:\/\/|\/)/i.test(String(b[k]).trim())) throw new Error("Profile links must start with https:// or /");
+      }
       if (b.seo) b.seo = cleanSeo(b.seo);
       delete b.children;
       if (b.parent !== undefined) {

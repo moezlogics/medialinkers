@@ -42,7 +42,7 @@ const PACKAGE_FIELDS: FieldDef[] = [
 
 const blank = (): ServiceDoc => ({
   _id: "", parent: null, title: "", shortTitle: "", slug: "", icon: "sparkles", excerpt: "", heroEyebrow: "", heroTitle: "", heroText: "", ctaLabel: "Request Free Consultation",
-  whyTitle: "", content: "", bodyTitle: "", body: "", featuresTitle: "", features: [], process: [], statsTitle: "Results that *matter*", stats: [], ctaTitle: "", ctaText: "",
+  whyTitle: "", content: "", bodyTitle: "", body: "", authorName: "", authorRole: "", authorUrl: "", reviewerName: "", reviewerRole: "", reviewerUrl: "", featuresTitle: "", features: [], process: [], statsTitle: "Results that *matter*", stats: [], ctaTitle: "", ctaText: "",
   packagesTitle: "", packages: [], faqs: [], order: 10, showInHero: true, status: "draft", seo: {},
 });
 
@@ -164,6 +164,15 @@ export default function ServiceEditor({ initial, titleTemplate }: { initial: Ser
             <Field label="Content"><RichEditor value={s.content || ""} onChange={(v) => set("content", v)} /></Field>
             <TagsInput label="Highlights (optional)" value={s.highlights || []} onChange={(v) => set("highlights", v)} />
             <Field label="Guide heading" help="Heading of the long guide further down the page, e.g. Complete guide to SEO in Pakistan"><Input value={s.bodyTitle || ""} onChange={(e) => set("bodyTitle", e.target.value)} /></Field>
+            <div className="grid gap-4 rounded-xl border border-line p-3 sm:grid-cols-3">
+              <p className="text-sm font-semibold sm:col-span-3">Written & reviewed by (E-E-A-T) <span className="font-normal text-ink/50">— real names with a LinkedIn or team-page link build the most trust</span></p>
+              <Field label="Author name"><Input value={s.authorName || ""} onChange={(e) => set("authorName", e.target.value)} placeholder="Media Linkers SEO team" /></Field>
+              <Field label="Author role"><Input value={s.authorRole || ""} onChange={(e) => set("authorRole", e.target.value)} placeholder="Senior SEO Specialist" /></Field>
+              <Field label="Author profile link"><Input value={s.authorUrl || ""} onChange={(e) => set("authorUrl", e.target.value)} placeholder="https://linkedin.com/in/…" /></Field>
+              <Field label="Reviewed by"><Input value={s.reviewerName || ""} onChange={(e) => set("reviewerName", e.target.value)} /></Field>
+              <Field label="Reviewer role"><Input value={s.reviewerRole || ""} onChange={(e) => set("reviewerRole", e.target.value)} placeholder="Head of SEO" /></Field>
+              <Field label="Reviewer profile link"><Input value={s.reviewerUrl || ""} onChange={(e) => set("reviewerUrl", e.target.value)} placeholder="https://linkedin.com/in/…" /></Field>
+            </div>
             <Field label="Guide (long content)" help="The main SEO copy: use H2/H3 headings, short paragraphs and lists. 600+ words on main services."><RichEditor value={s.body || ""} onChange={(v) => set("body", v)} /></Field>
           </div>
         </Card>

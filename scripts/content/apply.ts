@@ -11,6 +11,7 @@ import { MAIN_B } from "./services-main-b";
 import { SUB_SEO } from "./services-sub-seo";
 import { SUB_SOCIAL_CONTENT } from "./services-sub-social-content";
 import { SUB_WEB_PPC } from "./services-sub-web-ppc";
+import { sourcesHtml } from "./sources";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -50,6 +51,7 @@ export async function applyContent({ force = false } = {}) {
     if (!svc) continue;
     await backups.insertOne({ version: CONTENT_VERSION, kind: "service", slug, doc: svc, at: new Date() });
     const { seo, ...fields } = copy;
+    if (fields.body) fields.body = fields.body + sourcesHtml(slug);
     await Service.updateOne({ _id: svc._id }, { $set: { ...fields, seo: { ...(svc.seo || {}), ...seo } } });
     services++;
   }
