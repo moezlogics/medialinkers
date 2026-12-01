@@ -11,6 +11,7 @@ import mongoose from "mongoose";
 import { existsSync, readdirSync } from "fs";
 import path from "path";
 import { importCaseStudies, uploadLocal } from "./import-case-studies";
+import { applyContent } from "./content/apply";
 import { Media, Page, Post, Project, Service } from "../src/lib/models";
 import { NEW_PAGE_TITLES, RETITLED } from "./seo-titles";
 
@@ -102,6 +103,7 @@ async function main() {
   await applyTitleFixes();
   await importCaseStudies();
   await fillClientLogos();
+  await applyContent({ force: process.argv.includes("--content") });
   // Refresh the totals on /case-studies only while they still show the first-launch numbers
   const res = await Page.updateOne(
     { slug: "case-studies", sections: { $elemMatch: { type: "stats", "data.items.0.value": "84K+" } } },

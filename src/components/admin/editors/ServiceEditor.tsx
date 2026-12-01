@@ -42,7 +42,7 @@ const PACKAGE_FIELDS: FieldDef[] = [
 
 const blank = (): ServiceDoc => ({
   _id: "", parent: null, title: "", shortTitle: "", slug: "", icon: "sparkles", excerpt: "", heroEyebrow: "", heroTitle: "", heroText: "", ctaLabel: "Request Free Consultation",
-  whyTitle: "", content: "", featuresTitle: "", features: [], process: [], statsTitle: "Results that *matter*", stats: [], ctaTitle: "", ctaText: "",
+  whyTitle: "", content: "", bodyTitle: "", body: "", featuresTitle: "", features: [], process: [], statsTitle: "Results that *matter*", stats: [], ctaTitle: "", ctaText: "",
   packagesTitle: "", packages: [], faqs: [], order: 10, showInHero: true, status: "draft", seo: {},
 });
 
@@ -163,6 +163,8 @@ export default function ServiceEditor({ initial, titleTemplate }: { initial: Ser
             <Field label="Section heading" help="e.g. Why your business needs SEO"><Input value={s.whyTitle || ""} onChange={(e) => set("whyTitle", e.target.value)} /></Field>
             <Field label="Content"><RichEditor value={s.content || ""} onChange={(v) => set("content", v)} /></Field>
             <TagsInput label="Highlights (optional)" value={s.highlights || []} onChange={(v) => set("highlights", v)} />
+            <Field label="Guide heading" help="Heading of the long guide further down the page, e.g. Complete guide to SEO in Pakistan"><Input value={s.bodyTitle || ""} onChange={(e) => set("bodyTitle", e.target.value)} /></Field>
+            <Field label="Guide (long content)" help="The main SEO copy: use H2/H3 headings, short paragraphs and lists. 600+ words on main services."><RichEditor value={s.body || ""} onChange={(v) => set("body", v)} /></Field>
           </div>
         </Card>
       )}
@@ -219,7 +221,7 @@ export default function ServiceEditor({ initial, titleTemplate }: { initial: Ser
             fallbackTitle={serviceTitle(s.title, s.heroTitle)}
             fallbackDescription={s.excerpt}
             path={publicPath}
-            content={[s.heroText, s.content, ...s.features.map((f) => `${f.title} ${f.text}`), ...s.faqs.map((f) => `${f.q} ${f.a}`)].join(" ")}
+            content={[s.heroText, s.content, s.body, ...s.features.map((f) => `${f.title} ${f.text}`), ...s.faqs.map((f) => `${f.q} ${f.a}`)].join(" ")}
             titleTemplate={titleTemplate}
           />
         </Card>

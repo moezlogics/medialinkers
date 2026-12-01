@@ -73,6 +73,9 @@ export type ServiceDoc = {
   ctaLabel?: string;
   whyTitle?: string;
   content?: string;
+  /** Long-form guide (HTML with H2/H3) */
+  body?: string;
+  bodyTitle?: string;
   highlights?: string[];
   featuresTitle?: string;
   features: Item[];

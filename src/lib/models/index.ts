@@ -106,6 +106,9 @@ const ServiceSchema = new Schema<any>(
     ctaLabel: { type: String, default: "Request Free Consultation" },
     whyTitle: { type: String, default: "" },
     content: { type: String, default: "" },
+    // Long-form guide shown further down the page (H2/H3 headings), the main SEO copy
+    body: { type: String, default: "" },
+    bodyTitle: { type: String, default: "" },
     highlights: [String],
     featuresTitle: { type: String, default: "" },
     features: [ItemSchema],

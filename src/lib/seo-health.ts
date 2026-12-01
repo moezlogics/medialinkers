@@ -34,7 +34,7 @@ export async function seoHealth() {
       type: s.parent ? "Sub-service" : "Service",
       title: s.title,
       seo: s.seo || {},
-      text: [s.heroText, s.content, ...(s.features || []).map((f: any) => `${f.title} ${f.text}`), ...(s.faqs || []).map((f: any) => `${f.q} ${f.a}`)].join(" "),
+      text: [s.heroText, s.content, s.body, ...(s.features || []).map((f: any) => `${f.title} ${f.text}`), ...(s.faqs || []).map((f: any) => `${f.q} ${f.a}`)].join(" "),
       editHref: `/newlogin/services/${s._id}`,
       viewHref: s.parent ? `/${serviceSlug.get(String(s.parent))}/${s.slug}` : `/${s.slug}`,
     })),

@@ -22,8 +22,9 @@ import { getProjectsForService } from "@/lib/data";
 import { Icon } from "@/lib/icons";
 import { breadcrumbLd, canonicalUrl, customLd, faqLd, itemListLd, serviceLd, webPageLd } from "@/lib/seo";
 import { serviceTitle } from "@/lib/seo-text";
+import { withToc } from "@/lib/toc";
 import type { ServiceChild, ServiceDoc, SiteSettings } from "@/lib/types";
-import { serviceUrl } from "@/lib/utils";
+import { cn, serviceUrl } from "@/lib/utils";
 
 type Props = {
   service: ServiceDoc;
@@ -66,6 +67,7 @@ export default async function ServiceView({ service: s, parent = null, services,
   ];
   const ctx = { settings, services, path, headingAs: "h2" as const };
   const theme = themeForService(s.slug, parent?.slug);
+  const guide = s.body ? withToc(s.body) : null;
 
   const children = s.children || [];
   const siblings = parent ? (parent.children || []).filter((c) => c.slug !== s.slug) : [];
@@ -198,6 +200,33 @@ export default async function ServiceView({ service: s, parent = null, services,
               action={<Link href="/case-studies" className="btn btn-dark shrink-0">All case studies <ArrowUpRight className="size-4" /></Link>}
             />
             <CaseStudyShowcase projects={work.items} services={services} />
+          </div>
+        </section>
+      )}
+
+      {/* Long-form guide: the main reading content of the page, with its own contents list */}
+      {guide && (
+        <section className="relative isolate section bg-white" id="guide">
+          <div className="container-x">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="eyebrow mb-3 text-muted">The complete guide</p>
+              <h2 className="text-3xl font-bold leading-[1.05] sm:text-4xl lg:text-5xl"><Highlight text={s.bodyTitle || `${short}: everything you need to *know*`} /></h2>
+            </div>
+            <div className={cn("mx-auto mt-10 grid gap-10", guide.toc.length > 2 ? "max-w-6xl lg:grid-cols-[240px_minmax(0,1fr)]" : "max-w-3xl")}>
+              {guide.toc.length > 2 && (
+                <nav aria-label="On this page" className="hidden lg:block">
+                  <div className="sticky top-28 rounded-2xl border border-line bg-paper/60 p-5">
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-muted">On this page</p>
+                    <ol className="space-y-2 text-sm">
+                      {guide.toc.filter((t) => t.level === 2).map((t) => (
+                        <li key={t.id}><a href={`#${t.id}`} className="text-ink/70 transition-colors hover:text-accent">{t.text}</a></li>
+                      ))}
+                    </ol>
+                  </div>
+                </nav>
+              )}
+              <div className="rich prose prose-lg max-w-none [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28" dangerouslySetInnerHTML={{ __html: guide.html }} />
+            </div>
           </div>
         </section>
       )}
