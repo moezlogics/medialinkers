@@ -22,7 +22,7 @@ import { getProjectsForService } from "@/lib/data";
 import { Icon } from "@/lib/icons";
 import { breadcrumbLd, canonicalUrl, customLd, faqLd, itemListLd, serviceLd, webPageLd } from "@/lib/seo";
 import { serviceTitle } from "@/lib/seo-text";
-import { withToc } from "@/lib/toc";
+import Guide from "./Guide";
 import type { ServiceChild, ServiceDoc, SiteSettings } from "@/lib/types";
 import { cn, serviceUrl } from "@/lib/utils";
 
@@ -67,11 +67,9 @@ export default async function ServiceView({ service: s, parent = null, services,
   ];
   const ctx = { settings, services, path, headingAs: "h2" as const };
   const theme = themeForService(s.slug, parent?.slug);
-  const guide = s.body ? withToc(s.body) : null;
   // Who stands behind the guide (E-E-A-T); falls back to the team that delivers the service
   const team = (parent || s).slug;
   const defaultAuthor = /social/.test(team) ? "Media Linkers social media team" : /content|writing/.test(team) ? "Media Linkers content team" : /web/.test(team) ? "Media Linkers web development team" : /ppc|ads/.test(team) ? "Media Linkers PPC team" : /analytic/.test(team) ? "Media Linkers analytics team" : "Media Linkers SEO team";
-  const updated = s.updatedAt ? new Date(s.updatedAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "";
 
   const children = s.children || [];
   const siblings = parent ? (parent.children || []).filter((c) => c.slug !== s.slug) : [];
@@ -209,37 +207,14 @@ export default async function ServiceView({ service: s, parent = null, services,
       )}
 
       {/* Long-form guide: the main reading content of the page, with its own contents list */}
-      {guide && (
-        <section className="relative isolate section bg-white" id="guide">
-          <div className="container-x">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="eyebrow mb-3 text-muted">The complete guide</p>
-              <h2 className="text-3xl font-bold leading-[1.05] sm:text-4xl lg:text-5xl"><Highlight text={s.bodyTitle || `${short}: everything you need to *know*`} /></h2>
-            </div>
-            <div className={cn("mx-auto mt-10 grid gap-10", guide.toc.length > 2 ? "max-w-6xl lg:grid-cols-[240px_minmax(0,1fr)]" : "max-w-3xl")}>
-              {guide.toc.length > 2 && (
-                <nav aria-label="On this page" className="hidden lg:block">
-                  <div className="sticky top-28 rounded-2xl border border-line bg-paper/60 p-5">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-muted">On this page</p>
-                    <ol className="space-y-2 text-sm">
-                      {guide.toc.filter((t) => t.level === 2).map((t) => (
-                        <li key={t.id}><a href={`#${t.id}`} className="text-ink/70 transition-colors hover:text-accent">{t.text}</a></li>
-                      ))}
-                    </ol>
-                  </div>
-                </nav>
-              )}
-              <div className="min-w-0">
-                <Byline
-                  author={{ name: s.authorName || defaultAuthor, role: s.authorRole || "Specialists since 2008", url: s.authorUrl || "/about-us" }}
-                  reviewer={s.reviewerName ? { name: s.reviewerName, role: s.reviewerRole, url: s.reviewerUrl } : null}
-                  updated={updated}
-                />
-                <div className="rich prose prose-lg mt-8 max-w-none [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28" dangerouslySetInnerHTML={{ __html: guide.html }} />
-              </div>
-            </div>
-          </div>
-        </section>
+      {s.body && (
+        <Guide
+          html={s.body}
+          title={s.bodyTitle || `${short}: everything you need to *know*`}
+          author={{ name: s.authorName || defaultAuthor, role: s.authorRole || "Specialists since 2008", url: s.authorUrl || "/about-us" }}
+          reviewer={s.reviewerName ? { name: s.reviewerName, role: s.reviewerRole, url: s.reviewerUrl } : null}
+          updated={s.updatedAt}
+        />
       )}
 
       {stats.length > 0 && <Stats data={{ eyebrow: "Proof", title: statsTitle || "Results that *matter*", items: stats, variant: "dark" }} ctx={ctx} />}
@@ -352,37 +327,3 @@ export default async function ServiceView({ service: s, parent = null, services,
   );
 }
 
-type Person = { name: string; role?: string; url?: string };
-
-/** "Written by / reviewed by / updated" line above a guide. */
-function Byline({ author, reviewer, updated }: { author: Person; reviewer: Person | null; updated: string }) {
-  const who = (p: Person, rel?: string) =>
-    p.url ? (
-      <a href={p.url} rel={rel} className="font-semibold text-ink underline-offset-4 hover:underline" {...(/^https?:/.test(p.url) ? { target: "_blank" } : {})}>{p.name}</a>
-    ) : (
-      <span className="font-semibold text-ink">{p.name}</span>
-    );
-  return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-line bg-paper/60 px-5 py-4 text-sm text-muted">
-      <span className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink font-display text-xs font-bold text-white" aria-hidden="true">ML</span>
-        <span>
-          Written by {who(author, "author")}
-          {author.role && <span className="block text-xs">{author.role}</span>}
-        </span>
-      </span>
-      {reviewer && (
-        <span>
-          Reviewed by {who(reviewer)}
-          {reviewer.role && <span className="block text-xs">{reviewer.role}</span>}
-        </span>
-      )}
-      {updated && (
-        <span>
-          Last updated <span className="font-semibold text-ink">{updated}</span>
-        </span>
-      )}
-      <Link href="/case-studies" className="ml-auto font-semibold text-accent hover:underline">See our results →</Link>
-    </div>
-  );
-}

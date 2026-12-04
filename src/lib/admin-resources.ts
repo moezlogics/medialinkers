@@ -1,7 +1,7 @@
 import "server-only";
 import bcrypt from "bcryptjs";
 import type { Model } from "mongoose";
-import { AuditRequest, Category, Lead, Page, Post, Project, Redirect, Service, Testimonial, User } from "./models";
+import { AuditRequest, Category, Industry, Lead, Page, Post, Project, Redirect, Service, Testimonial, User } from "./models";
 import { cleanHtml } from "./sanitize";
 import { SECTION_MAP, type Field } from "./sections";
 import { readingTime, slugify } from "./utils";
@@ -147,6 +147,24 @@ export const RESOURCES: Record<string, Resource> = {
       if (b.trend?.points) b.trend.points = b.trend.points.map(Number).filter((n: number) => Number.isFinite(n)).slice(0, 120);
       if (Array.isArray(b.proofs)) b.proofs = b.proofs.filter((x: any) => x?.image);
       if (Array.isArray(b.screens)) b.screens = b.screens.filter((x: any) => x?.image).map((x: any) => ({ ...x, device: x.device === "mobile" ? "mobile" : "desktop" }));
+      return b;
+    },
+  },
+  industries: {
+    model: Industry,
+    search: ["title", "slug", "excerpt"],
+    listFields: "title shortTitle slug icon status order showOnHome updatedAt excerpt seo.metaDescription",
+    sort: { order: 1, createdAt: 1 },
+    filters: ["status"],
+    prepare: async (b) => {
+      ensureSlug(b, "title");
+      for (const k of ["content", "body"]) if (typeof b[k] === "string") b[k] = cleanHtml(b[k]);
+      for (const k of ["authorUrl", "reviewerUrl"]) {
+        if (b[k] && !/^(https?:\/\/|\/)/i.test(String(b[k]).trim())) throw new Error("Profile links must start with https:// or /");
+      }
+      if (Array.isArray(b.serviceRefs)) b.serviceRefs = b.serviceRefs.map(String).filter((id: string) => /^[a-f0-9]{24}$/.test(id));
+      if (Array.isArray(b.searches)) b.searches = b.searches.map((x: unknown) => String(x).trim()).filter(Boolean).slice(0, 30);
+      if (b.seo) b.seo = cleanSeo(b.seo);
       return b;
     },
   },

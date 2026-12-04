@@ -215,6 +215,56 @@ const ProjectSchema = new Schema<any>(
 );
 ProjectSchema.index({ status: 1, featured: -1, order: 1 });
 
+/* ---------- Industries (who we serve: SEO for doctors, law firm SEO…) ---------- */
+
+const IndustrySchema = new Schema<any>(
+  {
+    title: { type: String, required: true, trim: true },
+    shortTitle: { type: String, default: "" },
+    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    icon: { type: String, default: "sparkles" },
+    image: { type: String, default: "" },
+    excerpt: { type: String, default: "" },
+    heroEyebrow: { type: String, default: "" },
+    heroTitle: { type: String, default: "" },
+    heroText: { type: String, default: "" },
+    ctaLabel: { type: String, default: "Get a free marketing plan" },
+    /** Example search shown in the hero mock-up, e.g. "dentist near me" */
+    searchQuery: { type: String, default: "" },
+    /** Searches we help businesses in this industry win */
+    searches: [String],
+    painsTitle: { type: String, default: "" },
+    pains: [ItemSchema],
+    solutionsTitle: { type: String, default: "" },
+    solutions: [ItemSchema],
+    serviceRefs: [{ type: Schema.Types.ObjectId, ref: "Service" }],
+    whyTitle: { type: String, default: "" },
+    content: { type: String, default: "" },
+    statsTitle: { type: String, default: "" },
+    stats: [StatSchema],
+    process: [ItemSchema],
+    bodyTitle: { type: String, default: "" },
+    body: { type: String, default: "" },
+    authorName: { type: String, default: "" },
+    authorRole: { type: String, default: "" },
+    authorUrl: { type: String, default: "" },
+    reviewerName: { type: String, default: "" },
+    reviewerRole: { type: String, default: "" },
+    reviewerUrl: { type: String, default: "" },
+    /** Words matched against case study industries to show related results, e.g. "clinic, health, medical" */
+    caseStudyMatch: { type: String, default: "" },
+    faqs: [FaqSchema],
+    ctaTitle: { type: String, default: "" },
+    ctaText: { type: String, default: "" },
+    order: { type: Number, default: 0 },
+    showOnHome: { type: Boolean, default: true },
+    status: { type: String, enum: ["published", "draft"], default: "draft" },
+    seo: { type: SeoSchema, default: () => ({}) },
+  },
+  { timestamps: true },
+);
+IndustrySchema.index({ status: 1, order: 1 });
+
 /* ---------- Testimonials ---------- */
 
 const TestimonialSchema = new Schema<any>(
@@ -335,6 +385,7 @@ export const Category = getModel<any>("Category", CategorySchema);
 export const Post = getModel<any>("Post", PostSchema);
 export const Project = getModel<any>("Project", ProjectSchema);
 export const Testimonial = getModel<any>("Testimonial", TestimonialSchema);
+export const Industry = getModel<any>("Industry", IndustrySchema);
 export const Lead = getModel<any>("Lead", LeadSchema);
 export const AuditRequest = getModel<any>("AuditRequest", AuditRequestSchema);
 export const Media = getModel<any>("Media", MediaSchema);

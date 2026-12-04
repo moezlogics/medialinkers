@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Faq, PageDoc, PostDoc, ProjectDoc, Seo, ServiceDoc, SiteSettings } from "./types";
+import type { Faq, IndustryDoc, PageDoc, PostDoc, ProjectDoc, Seo, ServiceDoc, SiteSettings } from "./types";
 import { absUrl, plainHighlight, SITE_URL, stripHtml, truncate } from "./utils";
 import { cleanDescription, cleanTitle, firstText } from "./seo-text";
 
@@ -306,6 +306,28 @@ export function serviceLd(s: ServiceDoc, settings: SiteSettings, opts: { path: s
     ...(s.image ? { image: absUrl(s.image) } : {}),
     ...(catalogue.length ? { hasOfferCatalog: { "@type": "OfferCatalog", name: s.featuresTitle ? plainHighlight(s.featuresTitle) : s.title, itemListElement: catalogue } } : {}),
     ...(offers.length ? { offers } : {}),
+  };
+}
+
+/** Industry page: the agency's marketing service aimed at one audience (e.g. dentists). */
+export function industryLd(i: IndustryDoc, settings: SiteSettings, services: { title: string; slug: string }[]) {
+  const path = `/industries/${i.slug}`;
+  const url = canonicalUrl(path);
+  const area = list(settings.organization.areaServed);
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: cleanTitle(i.seo?.metaTitle || i.heroTitle || i.title, settings.siteName),
+    serviceType: "Digital marketing and SEO",
+    description: cleanDescription(i.seo?.metaDescription || i.excerpt || stripHtml(i.heroText), 300),
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    provider: { "@id": ORG_ID },
+    audience: { "@type": "BusinessAudience", name: i.shortTitle || i.title },
+    areaServed: area.length ? area : "Pakistan",
+    ...(services.length
+      ? { hasOfferCatalog: { "@type": "OfferCatalog", name: `Services for ${i.shortTitle || i.title}`, itemListElement: services.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.title, url: canonicalUrl(`/${x.slug}`) } })) } }
+      : {}),
   };
 }
 

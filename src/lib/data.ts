@@ -1,9 +1,9 @@
 import "server-only";
 import { cache } from "react";
 import { connectDB, toPlain } from "./db";
-import { Category, Page, Post, Project, Redirect, Service, Setting, Testimonial } from "./models";
+import { Category, Industry, Page, Post, Project, Redirect, Service, Setting, Testimonial } from "./models";
 import { defaultSettings, deepMerge } from "./settings-defaults";
-import type { CategoryDoc, PageDoc, PostDoc, ProjectDoc, ServiceChild, ServiceDoc, SiteSettings, TestimonialDoc } from "./types";
+import type { CategoryDoc, IndustryDoc, PageDoc, PostDoc, ProjectDoc, ServiceChild, ServiceDoc, SiteSettings, TestimonialDoc } from "./types";
 
 /**
  * Public data access. Every getter is de-duplicated per request with React `cache`.
@@ -129,6 +129,31 @@ export const getProject = cache(async (slug: string, preview = false): Promise<P
   await connectDB();
   const doc = await Project.findOne(preview ? { slug } : { slug, status: "published" }).lean();
   return doc ? toPlain<ProjectDoc>(doc) : null;
+});
+
+/* ---------- Industries ---------- */
+
+const INDUSTRY_CARD = "title shortTitle slug icon excerpt order showOnHome";
+
+/** Published industries for lists and menus (light fields only). */
+export const getIndustries = cache(async (): Promise<IndustryDoc[]> => {
+  await connectDB();
+  return toPlain<IndustryDoc[]>(await Industry.find({ status: "published" }, INDUSTRY_CARD).sort({ order: 1, createdAt: 1 }).lean());
+});
+
+export const getIndustry = cache(async (slug: string, preview = false): Promise<IndustryDoc | null> => {
+  await connectDB();
+  const doc = await Industry.findOne(preview ? { slug } : { slug, status: "published" }).lean();
+  return doc ? toPlain<IndustryDoc>(doc) : null;
+});
+
+/** Case studies whose industry or title matches any of the comma-separated words. */
+export const getProjectsForIndustry = cache(async (match: string, limit = 3): Promise<ProjectDoc[]> => {
+  const words = match.split(",").map((w) => w.trim()).filter(Boolean);
+  if (!words.length) return [];
+  await connectDB();
+  const rx = new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "i");
+  return toPlain<ProjectDoc[]>(await Project.find({ status: "published", $or: [{ industry: rx }, { title: rx }] }, PROJECT_CARD).sort(PROJECT_SORT).limit(limit).lean());
 });
 
 export const getTestimonials = cache(async (): Promise<TestimonialDoc[]> => {

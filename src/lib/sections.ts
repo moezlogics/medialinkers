@@ -253,16 +253,18 @@ export const SECTION_DEFS: SectionDef[] = [
   {
     type: "industries",
     label: "Industries",
-    description: "Industries you serve.",
+    description: "Industries you serve — links to each industry page.",
     group: "Content",
     fields: [
       eyebrow, title, text,
-      { name: "items", label: "Industries", type: "list", itemLabel: "Industry", fields: [
+      { name: "source", label: "Show", type: "select", options: [{ value: "auto", label: "Industry pages (Admin > Industries)" }, { value: "manual", label: "The list below" }] },
+      { name: "layout", label: "Layout", type: "select", options: [{ value: "pills", label: "Compact pills" }, { value: "cards", label: "Cards with descriptions" }] },
+      { name: "items", label: "Manual list (used when there are no industry pages)", type: "list", itemLabel: "Industry", fields: [
         { name: "title", label: "Name", type: "text" },
         { name: "icon", label: "Icon", type: "icon" },
       ] },
     ],
-    defaults: { eyebrow: "Industries", title: "Industries we *serve*", text: "", items: [] },
+    defaults: { eyebrow: "Industries", title: "Industries we *serve*", text: "", source: "auto", layout: "pills", items: [] },
   },
   {
     type: "testimonials",

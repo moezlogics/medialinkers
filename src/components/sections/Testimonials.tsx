@@ -6,6 +6,7 @@ import { Icon } from "@/lib/icons";
 import type { TestimonialDoc } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import type { SectionProps } from "./types";
+import ReviewSlider from "./ReviewSlider";
 
 const SOURCE_ICON: Record<string, string> = { google: "google", facebook: "facebook", linkedin: "linkedin", whatsapp: "whatsapp" };
 // Calm avatar colours, picked from the name so each person keeps theirs
@@ -73,7 +74,7 @@ function Card({ t }: { t: TestimonialDoc }) {
 
 /**
  * Client reviews. Every review is shown exactly once (no looping marquee that repeats the
- * same few quotes); short lists sit in a row, longer ones in a masonry wall.
+ * same few quotes): a swipe slider on phones, a grid on larger screens.
  */
 export default async function Testimonials({ data, ctx }: SectionProps) {
   const all = await getTestimonials();
@@ -99,14 +100,13 @@ export default async function Testimonials({ data, ctx }: SectionProps) {
             <span><strong className="text-ink">{avg.toFixed(1)}</strong> average from {list.length} client reviews</span>
           </p>
         )}
-        {list.length <= 3 ? (
-          <div className={cn("mx-auto grid gap-4", list.length === 1 ? "max-w-xl" : list.length === 2 ? "max-w-4xl md:grid-cols-2" : "md:grid-cols-3")}>
-            {list.map((t) => <Card key={t._id} t={t} />)}
-          </div>
+        {list.length === 1 ? (
+          <div className="mx-auto max-w-xl"><Card t={list[0]} /></div>
         ) : (
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+          // Swipe slider on phones, grid on larger screens
+          <ReviewSlider columns={list.length === 2 ? 2 : 3}>
             {list.map((t) => <Card key={t._id} t={t} />)}
-          </div>
+          </ReviewSlider>
         )}
       </div>
     </section>
