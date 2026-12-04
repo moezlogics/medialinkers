@@ -1,6 +1,6 @@
 import "server-only";
 import { connectDB } from "./db";
-import { Media, Page, Post, Project, Service } from "./models";
+import { Industry, Media, Page, Post, Project, Service } from "./models";
 import { plainHighlight, stripHtml } from "./utils";
 
 export type Issue = { level: "error" | "warning"; item: string; type: string; message: string; editHref: string; viewHref: string };
@@ -10,6 +10,7 @@ export type Issue = { level: "error" | "warning"; item: string; type: string; me
 /** Scans published content and lists on-page SEO problems with links to fix them. */
 export async function seoHealth() {
   await connectDB();
+  const industries = await Industry.find({ status: "published" }).lean<any[]>();
   const [pages, services, posts, projects, mediaNoAlt, mediaTotal] = await Promise.all([
     Page.find({ status: "published" }).lean<any[]>(),
     Service.find({ status: "published" }).lean<any[]>(),
@@ -39,6 +40,7 @@ export async function seoHealth() {
       viewHref: s.parent ? `/${serviceSlug.get(String(s.parent))}/${s.slug}` : `/${s.slug}`,
     })),
     ...posts.map((p) => ({ type: "Post", title: p.title, seo: p.seo || {}, text: p.content || "", editHref: `/newlogin/posts/${p._id}`, viewHref: `/blog/${p.slug}`, cover: p.coverImage, coverAlt: p.coverAlt, isPost: true })),
+    ...industries.map((x) => ({ type: "Industry", title: x.title, seo: x.seo || {}, text: [x.heroText, x.content, x.body, ...(x.faqs || []).map((f: any) => `${f.q} ${f.a}`)].join(" "), editHref: `/newlogin/industries/${x._id}`, viewHref: `/industries/${x.slug}` })),
     ...projects.map((p) => ({ type: "Case study", title: p.title, seo: p.seo || {}, text: `${p.excerpt || ""} ${p.content || ""}`, editHref: `/newlogin/projects/${p._id}`, viewHref: `/case-studies/${p.slug}` })),
   ];
 

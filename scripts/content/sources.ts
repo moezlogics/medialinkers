@@ -60,6 +60,23 @@ export const SOURCES: Record<string, Source[]> = {
   "facebook-instagram-ads": [G.meta],
   "google-shopping-ads": [G.merchant, G.ads, G.ecommerce],
   remarketing: [G.ads, G.meta, G.ga4],
+  // Industry pages
+  "healthcare-seo": [G.eeat, G.helpful, G.local, G.schema],
+  "seo-for-doctors": [G.local, G.eeat, G.helpful],
+  "dental-seo": [G.local, G.helpful, G.ads],
+  "law-firm-seo": [G.eeat, G.helpful, G.local],
+  "real-estate-marketing": [G.starter, G.meta, G.local],
+  "ecommerce-marketing": [G.ecommerce, G.merchant, G.meta],
+  "restaurant-marketing": [G.local, G.meta, G.tiktok],
+  "education-marketing": [G.starter, G.ads, G.meta],
+  "travel-tourism-marketing": [G.starter, G.ads, G.local],
+  "automotive-marketing": [G.local, G.spam, G.ads],
+  "construction-marketing": [G.helpful, G.local, G.starter],
+  "beauty-salon-marketing": [G.local, G.meta, G.tiktok],
+  "financial-services-marketing": [G.eeat, G.helpful, G.ads],
+  "saas-it-marketing": [G.hreflang, G.helpful, G.linkedin, G.ai],
+  "manufacturing-b2b-marketing": [G.hreflang, G.ecommerce, G.linkedin],
+  "events-entertainment-marketing": [G.schema, G.local, G.meta],
 };
 
 /** HTML block appended to a guide. */

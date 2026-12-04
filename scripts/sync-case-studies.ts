@@ -12,6 +12,7 @@ import { existsSync, readdirSync } from "fs";
 import path from "path";
 import { importCaseStudies, uploadLocal } from "./import-case-studies";
 import { applyContent } from "./content/apply";
+import { seedIndustries } from "./content/industries-apply";
 import { Media, Page, Post, Project, Service } from "../src/lib/models";
 import { NEW_PAGE_TITLES, RETITLED } from "./seo-titles";
 
@@ -104,6 +105,7 @@ async function main() {
   await importCaseStudies();
   await fillClientLogos();
   await applyContent({ force: process.argv.includes("--content") });
+  await seedIndustries();
   // Refresh the totals on /case-studies only while they still show the first-launch numbers
   const res = await Page.updateOne(
     { slug: "case-studies", sections: { $elemMatch: { type: "stats", "data.items.0.value": "84K+" } } },

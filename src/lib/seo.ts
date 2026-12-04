@@ -423,6 +423,6 @@ export function pageSchemaType(slug: string, chosen?: string) {
   if (chosen && chosen !== "WebPage") return chosen;
   if (slug === "about-us" || /^about/.test(slug)) return "AboutPage";
   if (/contact/.test(slug)) return "ContactPage";
-  if (slug === "blog" || slug === "case-studies" || slug === "services") return "CollectionPage";
+  if (slug === "blog" || slug === "case-studies" || slug === "services" || slug === "industries") return "CollectionPage";
   return "WebPage";
 }

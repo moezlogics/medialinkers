@@ -46,7 +46,7 @@ function SearchMock({ query, name, icon }: { query: string; name: string; icon?:
             <div className="flex items-center gap-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-white"><Icon name={icon} className="size-5" /></span>
               <div className="min-w-0">
-                <p className="truncate font-display font-bold">Your {name.toLowerCase()} business</p>
+                <p className="flex items-center gap-2 font-display font-bold"><span className="truncate">Your business</span><span className="shrink-0 rounded-full bg-paper px-2 py-0.5 text-[10px] font-semibold text-ink/60">{name}</span></p>
                 <p className="flex items-center gap-1 text-xs text-ink/60">
                   <span className="font-semibold text-ink">4.9</span>
                   {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-3 fill-accent text-accent" />)}

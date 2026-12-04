@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  Briefcase, ExternalLink, FileText, FolderTree, Gauge, Image as ImageIcon, Inbox, LayoutDashboard, LogOut, Menu,
+  Briefcase,
+  Factory, ExternalLink, FileText, FolderTree, Gauge, Image as ImageIcon, Inbox, LayoutDashboard, LogOut, Menu,
   MessageSquareQuote, Newspaper, Search, Settings, Shuffle, Sparkles, UserCircle, Users, X,
 } from "lucide-react";
 import { Toaster } from "sonner";
@@ -22,6 +23,7 @@ const NAV: { group: string; items: { href: string; label: string; icon: typeof F
       { href: "/newlogin/posts", label: "Blog posts", icon: Newspaper },
       { href: "/newlogin/categories", label: "Categories", icon: FolderTree },
       { href: "/newlogin/projects", label: "Case studies", icon: Briefcase },
+      { href: "/newlogin/industries", label: "Industries", icon: Factory },
       { href: "/newlogin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
       { href: "/newlogin/media", label: "Media library", icon: ImageIcon },
     ],

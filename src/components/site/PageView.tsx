@@ -1,6 +1,6 @@
 import SectionRenderer from "@/components/sections/SectionRenderer";
 import JsonLd from "./JsonLd";
-import { getCategory, getPosts, getProjects, getServices, getSettings } from "@/lib/data";
+import { getCategory, getIndustries, getPosts, getProjects, getServices, getSettings } from "@/lib/data";
 import { breadcrumbLd, canonicalUrl, customLd, faqLd, itemListLd, packagesLd, pageAutoMeta, pageSchemaType, webPageLd } from "@/lib/seo";
 import type { Faq, PageDoc } from "@/lib/types";
 
@@ -25,6 +25,9 @@ export default async function PageView({ page, blogPage, blogCategory, pathOverr
     const perPage = Number(enabled.find((s) => s.type === "blogList")?.data.perPage) || 9;
     const { posts } = await getPosts({ page: blogPage || 1, perPage, category: category?._id });
     list = itemListLd(posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}`, image: p.coverImage })), path, page.title);
+  } else if (page.slug === "industries") {
+    const industries = await getIndustries();
+    list = itemListLd(industries.map((i) => ({ name: i.title, path: `/industries/${i.slug}` })), path, "Industries");
   } else if (page.slug === "case-studies" || (has("work") && !home)) {
     const projects = await getProjects();
     list = itemListLd(projects.map((p) => ({ name: p.title, path: `/case-studies/${p.slug}` })), path, "Case studies");

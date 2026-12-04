@@ -28,6 +28,7 @@ export const defaultSettings: SiteSettings = {
       href: "/services",
       children: [],
     },
+    { label: "Industries", href: "/industries" },
     { label: "About", href: "/about-us" },
     { label: "Pricing", href: "/pricing" },
     { label: "Blog", href: "/blog" },
