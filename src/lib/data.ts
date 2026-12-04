@@ -3,6 +3,7 @@ import { cache } from "react";
 import { connectDB, toPlain } from "./db";
 import { Category, Industry, Page, Post, Project, Redirect, Service, Setting, Testimonial } from "./models";
 import { defaultSettings, deepMerge } from "./settings-defaults";
+import { builtInIndustries, builtInIndustriesPage } from "./industry-builtin";
 import type { CategoryDoc, IndustryDoc, PageDoc, PostDoc, ProjectDoc, ServiceChild, ServiceDoc, SiteSettings, TestimonialDoc } from "./types";
 
 /**
@@ -135,16 +136,29 @@ export const getProject = cache(async (slug: string, preview = false): Promise<P
 
 const INDUSTRY_CARD = "title shortTitle slug icon excerpt order showOnHome";
 
+/**
+ * The built-in industry pages are used only while the database has no industries at all
+ * (before the deploy step has copied them in); after that the admin is the source of truth.
+ */
+const hasIndustriesInDb = cache(async () => (await Industry.estimatedDocumentCount()) > 0);
+
 /** Published industries for lists and menus (light fields only). */
 export const getIndustries = cache(async (): Promise<IndustryDoc[]> => {
   await connectDB();
+  if (!(await hasIndustriesInDb())) return builtInIndustries(await getServices());
   return toPlain<IndustryDoc[]>(await Industry.find({ status: "published" }, INDUSTRY_CARD).sort({ order: 1, createdAt: 1 }).lean());
 });
 
 export const getIndustry = cache(async (slug: string, preview = false): Promise<IndustryDoc | null> => {
   await connectDB();
+  if (!(await hasIndustriesInDb())) return builtInIndustries(await getServices()).find((i) => i.slug === slug) || null;
   const doc = await Industry.findOne(preview ? { slug } : { slug, status: "published" }).lean();
   return doc ? toPlain<IndustryDoc>(doc) : null;
+});
+
+/** The /industries hub page from the database, or the built-in one before it exists. */
+export const getIndustriesPage = cache(async (preview = false): Promise<PageDoc | null> => {
+  return (await getPage("industries", preview)) || ((await Page.exists({ slug: "industries" })) ? null : builtInIndustriesPage());
 });
 
 /** Case studies whose industry or title matches any of the comma-separated words. */

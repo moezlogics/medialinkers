@@ -23,6 +23,15 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     excerpt: s.excerpt,
     children: (s.children || []).map((c) => ({ title: c.title, slug: c.slug, icon: <Icon name={c.icon} className="size-full" /> })),
   }));
+  // Make sure the Industries hub is in the menu (the deploy step also adds it to the saved menu)
+  const nav = settings.nav.some((n) => n.href === "/industries")
+    ? settings.nav
+    : (() => {
+        const list = [...settings.nav];
+        const at = Math.max(list.findIndex((n) => /case-studies/.test(n.href)), list.findIndex((n) => n.href === "/services"));
+        list.splice(at >= 0 ? at + 1 : list.length, 0, { label: "Industries", href: "/industries" });
+        return list;
+      })();
   const brand = {
     "--accent": settings.accentColor || "#ff5a1f",
     "--accent-2": settings.accent2Color || "#d4ff3a",
@@ -37,7 +46,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <PixelDefs />
       <JsonLd data={organizationLd(settings, services)} />
       <Header
-        settings={{ nav: settings.nav, announcement: settings.announcement, logo: settings.logo, logoDark: settings.logoDark, siteName: settings.siteName, headerCta: settings.headerCta, contact: settings.contact }}
+        settings={{ nav, announcement: settings.announcement, logo: settings.logo, logoDark: settings.logoDark, siteName: settings.siteName, headerCta: settings.headerCta, contact: settings.contact }}
         services={links}
         whatsappIcon={<Icon name="whatsapp" className="size-full" />}
       />

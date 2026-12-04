@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { connectDB } from "@/lib/db";
-import { getSettings } from "@/lib/data";
+import { getIndustries, getSettings } from "@/lib/data";
 import { Category, Industry, Page, Post, Project, Service } from "@/lib/models";
 import { canonicalUrl } from "@/lib/seo";
 import { absUrl } from "@/lib/utils";
@@ -25,7 +25,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!settings.seo.allowIndexing) return [];
   await connectDB();
   const now = new Date();
-  const industries = await Industry.find({ status: "published", "seo.noindex": { $ne: true } }, "slug updatedAt image").lean<Row[]>();
+  // Industry pages from the admin, or the built-in ones before the deploy step has copied them in
+  const industries: Row[] = (await Industry.estimatedDocumentCount())
+    ? await Industry.find({ status: "published", "seo.noindex": { $ne: true } }, "slug updatedAt image").lean<Row[]>()
+    : (await getIndustries()).map((i) => ({ _id: i._id, slug: i.slug }));
+  const hubInDb = await Page.exists({ slug: "industries" });
   const [pages, services, posts, categories, projects] = await Promise.all([
     Page.find({ status: "published", showInSitemap: { $ne: false }, "seo.noindex": { $ne: true } }, "slug updatedAt seo.canonical").lean<(Row & { seo?: { canonical?: string } })[]>(),
     Service.find({ status: "published" }, "slug updatedAt image parent seo.noindex").lean<(Row & { seo?: { noindex?: boolean } })[]>(),
@@ -62,6 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: p.slug === "home" ? 1 : ["services", "case-studies", "contact-us"].includes(p.slug) ? 0.9 : 0.7,
       })),
     ...serviceRows.map((s) => ({ url: canonicalUrl(s.path), lastModified: s.updatedAt, changeFrequency: "weekly" as const, priority: s.parent ? 0.8 : 0.9, images: images(s.image) })),
+    ...(hubInDb || !industries.length ? [] : [{ url: canonicalUrl("/industries"), changeFrequency: "weekly" as const, priority: 0.8 }]),
     ...industries.map((x) => ({ url: canonicalUrl(`/industries/${x.slug}`), lastModified: x.updatedAt, changeFrequency: "monthly" as const, priority: 0.8, images: images(x.image) })),
     ...posts.map((p) => ({ url: canonicalUrl(`/blog/${p.slug}`), lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.7, images: images(p.coverImage) })),
     ...categories

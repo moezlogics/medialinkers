@@ -11,7 +11,7 @@ import { MAIN_B } from "./services-main-b";
 import { SUB_SEO } from "./services-sub-seo";
 import { SUB_SOCIAL_CONTENT } from "./services-sub-social-content";
 import { SUB_WEB_PPC } from "./services-sub-web-ppc";
-import { sourcesHtml } from "./sources";
+import { sourcesHtml } from "../../src/content/sources";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 

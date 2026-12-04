@@ -1,4 +1,4 @@
-import type { Faq } from "./types";
+import type { Faq } from "@/lib/types";
 
 type Item = { title: string; text: string; icon: string };
 
